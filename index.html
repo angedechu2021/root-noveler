@@ -1,0 +1,3303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>るーとのべらー（仮）</title>
+<style>
+/* ===== THEMES ===== */
+:root {
+  --t-bg-app:       #ECECEC;
+  --t-bg-panel:     #fff;
+  --t-bg-card:      #fff;
+  --t-bg-card-hd:   #f9f9f9;
+  --t-bg-card-sub:  #fafafa;
+  --t-bg-toolbar:   #fff;
+  --t-bg-input:     #fff;
+  --t-bg-primary:   #E6F1FB;
+  --t-bg-togon:     #E9F7EF;
+  --t-bg-choice:    #fff;
+  --t-bg-next:      #F0F8FF;
+  --t-bg-addbtn:    transparent;
+  --t-bg-footer:    #fff;
+  --t-bg-right:     #fff;
+  --t-bg-preview:   #fff;
+  --t-border:       #e0e0e0;
+  --t-border-panel: #ddd;
+  --t-border-input: #333;
+  --t-border-choice:#F0B429;
+  --t-border-next:  #C8E6FA;
+  --t-text-main:    #333;
+  --t-text-sub:     #555;
+  --t-text-muted:   #aaa;
+  --t-text-label:   #bbb;
+  --t-text-title:   #1E3A5F;
+  --t-accent:       #378ADD;
+  --t-accent-text:  #0C447C;
+  --t-accent-bg:    #E6F1FB;
+  --t-togon-text:   #1A6B3A;
+  --t-togon-border: #2ECC71;
+  --t-active-bg:    #E6F1FB;
+  --t-active-text:  #0C447C;
+  --t-active-border:#378ADD;
+  --t-end-bg:       #E9F7EF;
+  --t-end-text:     #1A6B3A;
+  --t-end-border:   #27AE60;
+  --t-choice-hd:    #B7791F;
+  --t-next-hd:      #1A6EC7;
+  --t-next-border:  #C8E6FA;
+  --t-shadow:       rgba(55,138,221,.12);
+  --t-radius:       8px;
+  --t-radius-sm:    5px;
+  --t-font:         'Noto Sans JP','Yu Gothic','Meiryo',sans-serif;
+}
+
+/* ===== LIGHTBROWN5 THEME ===== */
+[data-theme="lightbrown"] {
+  --t-bg-app:       #C8A882;
+  --t-bg-panel:     #D4B896;
+  --t-bg-card:      #DEC8A8;
+  --t-bg-card-hd:   #C8A882;
+  --t-bg-card-sub:  #D4B896;
+  --t-bg-toolbar:   #C8A882;
+  --t-bg-input:     #FFFADC;
+  --t-bg-primary:   #8B4513;
+  --t-bg-togon:     #6B8B45;
+  --t-bg-choice:    #DEC8A8;
+  --t-bg-next:      #DEC8A8;
+  --t-bg-addbtn:    transparent;
+  --t-bg-footer:    #C8A882;
+  --t-bg-right:     #D4B896;
+  --t-bg-preview:   #D4B896;
+  --t-border:       #8B6040;
+  --t-border-panel: #7A5030;
+  --t-border-input: #8B4513;
+  --t-border-choice:#8B4513;
+  --t-border-next:  #8B6040;
+  --t-text-main:    #2C1400;
+  --t-text-sub:     #3C2010;
+  --t-text-muted:   #7A5030;
+  --t-text-label:   #5A3820;
+  --t-text-title:   #2C1400;
+  --t-accent:       #8B4513;
+  --t-accent-text:  #fff;
+  --t-accent-bg:    #A0522D;
+  --t-togon-text:   #fff;
+  --t-togon-border: #6B8B45;
+  --t-active-bg:    #8B4513;
+  --t-active-text:  #fff;
+  --t-active-border:#5C2800;
+  --t-end-bg:       #6B8B45;
+  --t-end-text:     #fff;
+  --t-end-border:   #4A6B24;
+  --t-choice-hd:    #5C2800;
+  --t-next-hd:      #5C2800;
+  --t-next-border:  #8B6040;
+  --t-shadow:       rgba(139,69,19,.2);
+  --t-radius:       4px;
+  --t-radius-sm:    3px;
+  --t-font:         'Noto Sans JP','Yu Gothic','Meiryo',sans-serif;
+}
+
+/* ===== BLACK THEME ===== */
+[data-theme="black"] {
+  --t-bg-app:       #000000;
+  --t-bg-panel:     #1C1C1C;
+  --t-bg-card:      #1C1C1C;
+  --t-bg-card-hd:   #2A2A2A;
+  --t-bg-card-sub:  #222222;
+  --t-bg-toolbar:   #1C1C1C;
+  --t-bg-input:     #2A2A2A;
+  --t-bg-primary:   #2A2A2A;
+  --t-bg-togon:     #1A2A1A;
+  --t-bg-choice:    #1C1C1C;
+  --t-bg-next:      #1C1C1C;
+  --t-bg-addbtn:    transparent;
+  --t-bg-footer:    #1C1C1C;
+  --t-bg-right:     #1C1C1C;
+  --t-bg-preview:   #1C1C1C;
+  --t-border:       #3A3A3A;
+  --t-border-panel: #3A3A3A;
+  --t-border-input: #00BFBF;
+  --t-border-choice:#00BFBF;
+  --t-border-next:  #3A3A3A;
+  --t-text-main:    #D0D0D0;
+  --t-text-sub:     #A0A0A0;
+  --t-text-muted:   #606060;
+  --t-text-label:   #808080;
+  --t-text-title:   #00DFDF;
+  --t-accent:       #00BFBF;
+  --t-accent-text:  #000;
+  --t-accent-bg:    #003A3A;
+  --t-togon-text:   #00FF80;
+  --t-togon-border: #00C060;
+  --t-active-bg:    #003A3A;
+  --t-active-text:  #00DFDF;
+  --t-active-border:#00BFBF;
+  --t-end-bg:       #1A2A1A;
+  --t-end-text:     #00FF80;
+  --t-end-border:   #00C060;
+  --t-choice-hd:    #00BFBF;
+  --t-next-hd:      #00BFBF;
+  --t-next-border:  #3A3A3A;
+  --t-shadow:       rgba(0,191,191,.15);
+  --t-radius:       4px;
+  --t-radius-sm:    3px;
+  --t-font:         'Noto Sans JP','Yu Gothic','Meiryo',sans-serif;
+}
+
+/* ===== RESET & BASE ===== */
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--t-font);font-size:15px;background:var(--t-bg-app);height:100vh;display:flex;flex-direction:column;overflow:hidden;}
+button{font-family:inherit;cursor:pointer;}
+input,textarea,select{font-family:inherit;}
+textarea{resize:none;}
+
+/* ===== TOOLBAR ===== */
+#toolbar{display:flex;align-items:center;gap:4px;padding:5px 10px;background:var(--t-bg-toolbar);border-bottom:1px solid var(--t-border-panel);flex-shrink:0;flex-wrap:wrap;}
+.tb-group{display:flex;align-items:center;gap:3px;padding:0 4px;}
+.app-title{font-size:13px;font-weight:600;color:var(--t-text-title);margin-right:6px;white-space:nowrap;}
+.tb-sep{width:1px;height:20px;background:#ddd;margin:0 3px;}
+.tb-btn{display:flex;align-items:center;gap:3px;padding:4px 10px;border:1px solid #ccc;border-radius:6px;background:#fff;color:#444;font-size:15px;white-space:nowrap;}
+.tb-btn:hover{background:#f0f0f0;}
+.tb-btn.primary{background:#E6F1FB;color:#0C447C;border-color:#378ADD;}
+.tb-btn.primary:hover{background:#d0e6f8;}
+.tb-btn.tog-on{background:#E9F7EF;color:#1A6B3A;border-color:#2ECC71;}
+.tb-btn.tog-off{background:#fff;color:#aaa;border-color:#ddd;}
+.tb-right{margin-left:auto;display:flex;gap:4px;}
+.sc{font-size:9px;color:var(--t-text-muted);background:var(--t-bg-card-sub);border:1px solid var(--t-border);border-radius:3px;padding:0 4px;margin-left:2px;}
+
+/* ===== MAIN ===== */
+#main{display:flex;flex:1;overflow:hidden;}
+
+/* ===== LEFT PANEL ===== */
+#left-panel{width:294px;flex-shrink:0;background:var(--t-bg-panel);border-right:1px solid var(--t-border-panel);display:flex;flex-direction:column;overflow:hidden;transition:width .18s;}
+#left-panel.hidden{width:0;border-right:none;}
+.left-tabs{display:flex;border-bottom:1px solid var(--t-border);flex-shrink:0;}
+.ltab{flex:1;padding:7px 4px;text-align:center;font-size:15px;color:#999;cursor:pointer;border-bottom:2px solid transparent;}
+.ltab.active{color:#1A6EC7;border-bottom-color:#378ADD;font-weight:600;}
+.tab-pane{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.tab-pane.hidden{display:none;}
+
+/* Tree */
+#tree-wrap{flex:1;overflow-y:auto;padding:4px 0;}
+.ch-label{font-size:15px;font-weight:600;color:#aaa;letter-spacing:.06em;padding:6px 10px 2px;}
+.scene-row{display:flex;align-items:center;padding:4px 8px 4px 14px;cursor:pointer;color:#555;font-size:15px;border-left:3px solid transparent;}
+.scene-row:hover{background:#f5f5f5;}
+.scene-row.active{background:#E6F1FB;color:#0C447C;border-left-color:#378ADD;}
+.scene-row.end-scene{color:#1A6B3A;}
+.scene-row.end-scene.active{background:#E9F7EF;color:#1A6B3A;border-left-color:#27AE60;}
+.scene-row .nr-title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.drag-handle{font-size:12px;color:#ccc;cursor:grab;padding:0 4px;flex-shrink:0;user-select:none;}
+.drag-handle:hover{color:#999;}
+.scene-row.drag-over{border-top:2px solid #378ADD;background:#E6F1FB;}
+.scene-row.dragging{opacity:0.4;}
+.scene-row.multi-selected{background:var(--t-active-bg);opacity:.85;border-left-color:var(--t-accent);}
+.scene-row.multi-selected .nr-title{color:var(--t-active-text);font-weight:500;}
+#multi-delete-bar{display:none;padding:5px 8px;background:#FDECEA;border-top:1px solid #E74C3C;flex-shrink:0;}
+#multi-delete-bar.show{display:flex;align-items:center;gap:6px;}
+#multi-delete-bar .del-count{font-size:11px;color:#C0392B;font-weight:600;flex:1;}
+#multi-delete-bar .del-btn{padding:3px 10px;border:1px solid #E74C3C;border-radius:5px;background:#E74C3C;color:#fff;font-size:11px;cursor:pointer;font-family:inherit;}
+#multi-delete-bar .cancel-btn{padding:3px 10px;border:1px solid #ddd;border-radius:5px;background:#fff;color:#555;font-size:11px;cursor:pointer;font-family:inherit;}
+.choice-branch{display:flex;align-items:center;gap:3px;padding:2px 8px 2px 22px;font-size:14px;color:#aaa;cursor:pointer;}
+.choice-branch:hover{color:#555;}
+.choice-branch .cb-target{color:#1A6EC7;font-size:15px;flex-shrink:0;}
+.add-scene-btn{display:flex;align-items:center;justify-content:center;gap:3px;padding:5px;margin:4px 8px;border:1px dashed #ccc;border-radius:6px;color:#aaa;font-size:15px;cursor:pointer;background:none;width:calc(100% - 16px);}
+.add-scene-btn:hover{background:#f5f5f5;color:#555;}
+#tree-foot{padding:6px 8px;border-top:1px solid #eee;flex-shrink:0;}
+.copy-btn{width:100%;padding:5px;border:1px solid #ddd;border-radius:6px;background:#f9f9f9;color:#555;font-size:14px;}
+.copy-btn:hover{background:#eee;}
+
+/* Char panel */
+#char-section{flex-shrink:0;border-top:1px solid #eee;}
+.char-head{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 4px;}
+.char-head-label{font-size:14px;font-weight:600;color:#aaa;letter-spacing:.03em;}
+.char-add-btn{font-size:18px;color:var(--t-text-muted);background:none;border:none;line-height:1;}
+.char-add-btn:hover{color:var(--t-accent);}
+#char-list{padding:2px 8px 6px;flex:1;overflow-y:auto;}
+.char-item{display:flex;align-items:center;gap:6px;padding:3px 4px;border-radius:5px;font-size:15px;}
+.char-item:hover{background:#f5f5f5;}
+.char-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.char-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.char-sub{font-size:15px;color:#aaa;}
+
+/* ===== CENTER PANEL ===== */
+#center{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:200px;}
+#scene-header{display:flex;align-items:center;gap:6px;padding:6px 12px;background:var(--t-bg-panel);border-bottom:1px solid var(--t-border-panel);flex-shrink:0;}
+#scene-title-input{font-size:15px;font-weight:600;border:none;outline:none;flex:1;color:#222;background:transparent;}
+#scene-title-input:focus{background:#f9f9f9;border-radius:4px;padding:1px 4px;}
+.scene-id-label{display:none;}
+.scene-acts{display:flex;gap:4px;margin-left:auto;}
+.sm-btn{display:flex;align-items:center;gap:2px;padding:3px 8px;border:1px solid #ddd;border-radius:5px;background:#fff;color:#555;font-size:14px;}
+.sm-btn:hover{background:#f0f0f0;}
+.sm-btn.danger:hover{background:#FDECEA;color:#C0392B;border-color:#E74C3C;}
+
+/* ★ カードエリア：スクロール方式 */
+#cards-wrap{
+  flex:1;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding:10px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  min-height:0;
+  background:var(--t-bg-panel);
+}
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ccc;gap:8px;padding:40px;flex-shrink:0;}
+.empty-state .es-icon{font-size:44px;}
+.empty-state .es-text{font-size:15px;text-align:center;line-height:1.7;}
+
+/* ★ カード：最小高さを保証、つぶれない */
+.card{
+  background:var(--t-bg-card);
+  border:1px solid var(--t-border);
+  border-radius:var(--t-radius);
+  overflow:hidden;
+  flex-shrink:0;
+  min-height:100px;
+  border-left:4px solid var(--t-border);
+}
+.card.focused{border-color:var(--t-accent);border-left-color:var(--t-accent);box-shadow:0 0 0 2px var(--t-shadow);}
+.card-hd{display:flex;align-items:center;gap:5px;padding:5px 9px;background:var(--t-bg-card-hd);border-bottom:1px solid var(--t-border);}
+.card-num{font-size:15px;color:#bbb;font-weight:600;width:16px;flex-shrink:0;}
+.char-pill{padding:1px 8px;border-radius:99px;font-size:14px;font-weight:600;}
+.expr-pill{font-size:14px;color:#666;padding:1px 7px;border:1px solid #e0e0e0;border-radius:99px;}
+.card-menu-btn{margin-left:auto;background:none;border:none;color:#bbb;font-size:16px;padding:0 2px;line-height:1;}
+.card-menu-btn:hover{color:#555;}
+.card-bd{padding:7px 10px;display:flex;flex-direction:column;gap:5px;background:var(--t-bg-card);}
+.field-row{display:flex;gap:6px;align-items:flex-start;}
+.field-label{display:none;}
+.field-input{flex:1;font-size:14px;color:var(--t-text-sub);border:none;border-bottom:1px solid var(--t-border);outline:none;background:transparent;line-height:1.6;padding:2px 4px;font-family:var(--t-font);}
+.field-input:focus{border-bottom-color:var(--t-accent);background:var(--t-bg-input);}
+/* ★ テキストエリア：最小高さを保証 */
+.field-textarea{
+  flex:1;
+  font-size:16px;
+  color:#333;
+  border:none;
+  outline:none;
+  background:transparent;
+  line-height:1.6;
+  min-height:24px;      /* ← 1行分 */
+  overflow-y:hidden;
+}
+.field-textarea:focus{background:#f5f9ff;border-radius:3px;padding:0 3px;}
+.card-sub{display:flex;gap:6px;padding:5px 10px 6px;border-top:1px solid var(--t-border);background:var(--t-bg-card-sub);flex-wrap:wrap;}
+.sub-field{display:flex;align-items:center;gap:3px;min-width:80px;flex:1;background:var(--t-bg-panel);border:1px solid var(--t-border);border-radius:var(--t-radius-sm);padding:2px 6px;}
+.sub-field:focus-within{border-color:var(--t-accent);}
+.sub-label{font-size:15px;color:#bbb;flex-shrink:0;}
+.sub-input{flex:1;font-size:15px;color:#555;border:none;outline:none;background:transparent;min-width:0;}
+.sub-input:focus{background:#f0f5ff;border-radius:3px;padding:0 2px;}
+
+/* Choice block */
+.choice-block{background:var(--t-bg-card);border:1px solid var(--t-border);border-radius:var(--t-radius);padding:8px 10px;flex-shrink:0;}
+.choice-hd{display:flex;align-items:center;gap:5px;margin-bottom:6px;}
+.choice-hd-label{font-size:14px;font-weight:600;color:#B7791F;}
+.choice-item{display:flex;align-items:center;gap:6px;margin-bottom:4px;}
+.cat-mgr-row{display:flex;align-items:center;gap:6px;margin-bottom:5px;}
+.cat-mgr-emoji{width:34px;height:30px;font-size:16px;text-align:center;border:1px solid var(--t-border);border-radius:5px;cursor:pointer;background:var(--t-bg-card);flex-shrink:0;}
+.cat-mgr-emoji:hover{border-color:#378ADD;}
+.cat-mgr-name{flex:1;font-size:13px;border:1px solid var(--t-border);border-radius:5px;padding:3px 7px;color:#333;background:var(--t-bg-card);}
+.cat-mgr-name:focus{outline:none;border-color:#378ADD;}
+.cat-mgr-color{width:18px;height:18px;border-radius:4px;border:1px solid #00000022;flex-shrink:0;}
+.cat-mgr-del{background:#fff0f0;border:1px solid #f5c6c6;color:#c0392b;border-radius:5px;cursor:pointer;font-size:12px;padding:2px 7px;flex-shrink:0;}
+.cat-mgr-del:hover{background:#fde0e0;}
+.emoji-picker-pop{position:absolute;z-index:9999;background:var(--t-bg-card);border:1px solid var(--t-border);border-radius:8px;padding:8px;box-shadow:0 4px 16px rgba(0,0,0,0.18);display:grid;grid-template-columns:repeat(8,1fr);gap:3px;max-width:300px;}
+.emoji-picker-pop .ep-item{font-size:18px;cursor:pointer;text-align:center;padding:3px;border-radius:4px;}
+.emoji-picker-pop .ep-item:hover{background:#E6F1FB;}
+.choice-drag-handle{cursor:grab;color:#bbb;font-size:13px;flex-shrink:0;user-select:none;padding:0 1px;}
+.choice-drag-handle:active{cursor:grabbing;}
+.choice-item.choice-drag-over-top{border-top:2px solid #378ADD;}
+.choice-item.choice-drag-over-bottom{border-bottom:2px solid #378ADD;}
+.choice-item.choice-dragging{opacity:0.4;}
+.choice-text-input{flex:1;font-size:15px;border:1px solid #e0e0e0;border-radius:5px;padding:3px 7px;color:#333;}
+.choice-text-input:focus{outline:none;border-color:#378ADD;}
+.choice-arrow{color:#bbb;font-size:14px;}
+.choice-target-select{font-size:14px;border:1px solid #e0e0e0;border-radius:5px;padding:2px 5px;color:#1A6EC7;background:#E6F1FB;max-width:100px;}
+/* ★ 選択肢削除ボタンを見やすく */
+.choice-del-btn{background:none;border:1px solid #E0A0A0;border-radius:4px;color:#C0392B;font-size:15px;padding:1px 6px;font-weight:600;}
+.choice-del-btn:hover{background:#FDECEA;border-color:#C0392B;}
+.add-choice-btn{display:flex;align-items:center;gap:3px;font-size:14px;color:var(--t-text-muted);background:none;border:1px dashed var(--t-border);border-radius:var(--t-radius-sm);padding:3px 8px;width:100%;justify-content:center;margin-top:2px;}
+.add-choice-btn:hover{color:var(--t-text-sub);background:var(--t-bg-card-hd);}
+/* 条件 */
+.cond-row{display:flex;align-items:center;gap:4px;margin-top:4px;padding:3px 6px;background:var(--t-bg-card-hd);border-radius:var(--t-radius-sm);border:1px solid var(--t-border);}
+.cond-input{flex:1;font-size:12px;border:none;outline:none;background:transparent;color:var(--t-text-main);font-family:inherit;padding:1px 3px;}
+.cond-input::placeholder{color:var(--t-text-muted);}
+.cond-del-btn{background:none;border:none;color:var(--t-text-muted);font-size:13px;cursor:pointer;padding:0 2px;line-height:1;}
+.cond-del-btn:hover{color:var(--t-accent);}
+.add-cond-btn{display:flex;align-items:center;gap:2px;font-size:11px;color:var(--t-accent);background:none;border:1px dashed var(--t-border);border-radius:var(--t-radius-sm);padding:2px 6px;cursor:pointer;margin-top:3px;}
+.add-cond-btn:hover{background:var(--t-bg-card-hd);}
+/* 条件タブ */
+.cond-entry{margin-bottom:12px;}
+.cond-entry-name{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;color:#4A2A8A;padding:4px 6px;background:#EDE7FF;border-radius:5px;margin-bottom:3px;}
+.cond-entry-count{font-size:10px;color:#9B59B6;font-weight:400;}
+.cond-usage-item{display:flex;align-items:center;gap:4px;padding:3px 8px;font-size:11px;color:#555;cursor:pointer;border-radius:4px;}
+.cond-usage-item:hover{background:#F5F0FF;color:#4A2A8A;}
+.cond-usage-scene{color:#1A6EC7;font-size:10px;}
+.cond-empty{font-size:12px;color:#bbb;text-align:center;padding:20px 0;}
+.add-card-btn{display:flex;align-items:center;justify-content:center;gap:4px;padding:7px;border:1px dashed #ccc;border-radius:8px;color:#bbb;font-size:15px;background:none;width:100%;flex-shrink:0;}
+.add-card-btn:hover{background:#f9f9f9;color:#555;}
+/* 次のシーン接続エリア */
+.next-scene-block{background:#F0F8FF;border:2px dashed #C8E6FA;border-radius:8px;padding:10px 12px;flex-shrink:0;display:flex;flex-direction:column;gap:8px;margin-top:2px;}
+.prev-scene-block{background:#FAFAFA;border:1px solid var(--t-border);border-radius:8px;padding:7px 12px;flex-shrink:0;display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:2px;font-size:12px;}
+.prev-scene-block .psb-label{color:#888;flex-shrink:0;}
+.prev-scene-chip{background:#fff;border:1px solid var(--t-border);border-radius:12px;padding:2px 10px;cursor:pointer;color:#555;white-space:nowrap;}
+.prev-scene-chip:hover{border-color:#378ADD;color:#378ADD;background:#F0F7FF;}
+.prev-scene-block .psb-none{color:#bbb;}
+.next-scene-hd{display:flex;align-items:center;gap:5px;font-size:15px;font-weight:600;color:#1A6EC7;padding-bottom:4px;border-bottom:1px solid #C8E6FA;}
+.next-scene-row{display:flex;align-items:center;gap:6px;}
+.next-scene-label{font-size:14px;color:#888;flex-shrink:0;}
+.next-scene-select{flex:1;padding:4px 7px;border:1px solid #C8E6FA;border-radius:5px;font-size:15px;color:#1A6EC7;background:#F0F8FF;font-family:inherit;}
+.next-scene-select:focus{outline:none;border-color:#378ADD;}
+.next-scene-add-btn{display:flex;align-items:center;gap:3px;padding:4px 10px;border:1px solid #378ADD;border-radius:5px;background:#E6F1FB;color:#0C447C;font-size:14px;flex-shrink:0;}
+.next-scene-add-btn:hover{background:#d0e6f8;}
+.next-scene-new-btn{display:flex;align-items:center;justify-content:center;gap:4px;padding:5px;border:1px dashed #378ADD;border-radius:6px;color:#378ADD;font-size:15px;background:none;width:100%;}
+.next-scene-new-btn:hover{background:#E6F1FB;}
+
+#scene-footer{display:flex;align-items:center;gap:10px;padding:3px 12px;background:#fff;border-top:1px solid #eee;font-size:15px;color:#bbb;flex-shrink:0;}
+#scene-footer .nf-right{margin-left:auto;display:flex;gap:8px;}
+
+/* ===== RIGHT PANEL ===== */
+#right-panel{width:370px;flex-shrink:0;background:var(--t-bg-right);border-left:1px solid var(--t-border-panel);display:flex;flex-direction:column;overflow:hidden;transition:width .18s;}
+#right-panel.hidden{width:0;border-left:none;}
+/* ★ 右パネル：2タブ構成 */
+.right-tabs{display:flex;border-bottom:1px solid #eee;}
+.rtab{flex:1;padding:8px 2px;text-align:center;font-size:15px;color:#aaa;cursor:pointer;border-bottom:2px solid transparent;font-weight:500;}
+.rtab.active{color:#1A6EC7;border-bottom-color:#378ADD;font-weight:600;}
+.rpane{flex:1;overflow-y:auto;display:none;flex-direction:column;}
+.rpane.active{display:flex;min-height:0;}
+
+/* ★ 出力タブ（台本プレビュー＋台本生成＋CSV統合） */
+#rpane-output{padding:0;}
+.out-section{padding:10px 10px 0;}
+.out-label{font-size:14px;font-weight:600;color:#666;margin-bottom:5px;}
+.out-sub-label{font-size:14px;font-weight:600;color:#888;margin:8px 0 4px;padding-top:8px;border-top:1px solid #f0f0f0;}
+
+/* プレビューエリア */
+.preview-area{padding:8px 10px;border-bottom:1px solid #eee;}
+.pv-scene{font-size:14px;color:#aaa;margin-bottom:7px;display:flex;flex-wrap:wrap;gap:3px;}
+.pv-tag{font-size:15px;background:#f5f5f5;border-radius:99px;padding:1px 6px;}
+.pv-line{margin-bottom:8px;}
+.pv-char{font-size:15px;font-weight:600;margin-bottom:1px;}
+.pv-serif{font-size:15px;line-height:1.6;}
+/* ★ ト書き「※」表示 */
+.pv-dir{font-size:14px;color:var(--t-text-muted);font-style:normal;margin-top:1px;}
+.pv-choices{margin-top:6px;padding:7px;background:#FFF9EC;border-radius:6px;border:1px solid #F0D080;}
+.pv-choice-label{font-size:15px;font-weight:600;color:#B7791F;margin-bottom:4px;}
+.pv-choice-item{font-size:14px;color:#1A6EC7;padding:1px 0;}
+.pv-nav{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;flex-shrink:0;}
+.pv-nav-btn{padding:3px 12px;border:1px solid #ddd;border-radius:5px;background:#f9f9f9;color:#555;font-size:15px;}
+.pv-nav-btn:hover{background:#eee;}
+.pv-nav-pos{font-size:14px;color:#aaa;}
+
+/* 台本生成エリア */
+.gen-area{padding:6px 10px;}
+.out-range-select{width:100%;padding:4px 6px;border:1px solid #ddd;border-radius:5px;font-size:15px;margin-bottom:5px;}
+.out-char-select{width:100%;padding:4px 6px;border:1px solid #ddd;border-radius:5px;font-size:15px;margin-bottom:5px;display:none;}
+.out-btn{width:100%;padding:5px;border:1px solid #378ADD;border-radius:6px;background:#E6F1FB;color:#0C447C;font-size:15px;margin-bottom:3px;}
+.out-btn:hover{background:#d0e6f8;}
+.out-btn.green{border-color:#27AE60;background:#E9F7EF;color:#1A6B3A;}
+.out-btn.green:hover{background:#d0f0e0;}
+.out-textarea{width:100%;height:120px;border:1px solid #ddd;border-radius:6px;padding:6px;font-size:14px;color:#333;font-family:'Courier New',monospace;resize:vertical;margin-bottom:3px;}
+
+/* ★ 設定タブ（ショートカット＋出力項目） */
+#rpane-settings{padding:10px;}
+.setting-section{margin-bottom:14px;}
+.setting-section-label{font-size:14px;font-weight:600;color:#1E3A5F;margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid #eee;}
+.setting-row{margin-bottom:8px;}
+.setting-label{font-size:14px;color:#666;margin-bottom:3px;}
+.setting-input{width:100%;padding:4px 6px;border:1px solid #ddd;border-radius:5px;font-size:15px;background:#f9f9f9;}
+/* ★ 出力項目チェック（台本・CSV共通） */
+.csv-item{display:flex;align-items:center;gap:6px;padding:3px 0;font-size:15px;}
+.csv-item input[type=checkbox]{cursor:pointer;width:14px;height:14px;}
+.csv-gen-btn{width:100%;padding:5px;border:1px solid #27AE60;border-radius:6px;background:#E9F7EF;color:#1A6B3A;font-size:15px;margin-top:6px;}
+.csv-gen-btn:hover{background:#d0f0e0;}
+.danger-btn{width:100%;padding:5px;border:1px solid #E74C3C;border-radius:6px;background:#FDECEA;color:#C0392B;font-size:15px;margin-top:4px;}
+.danger-btn:hover{background:#fcc;}
+
+/* ===== MODALS ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:1000;}
+.modal-overlay.hidden{display:none;}
+.modal{background:var(--t-bg-panel);border-radius:var(--t-radius);padding:20px;min-width:320px;max-width:480px;width:90%;box-shadow:0 8px 32px rgba(0,0,0,.25);}
+.modal-title{font-size:14px;font-weight:600;color:var(--t-text-title);margin-bottom:14px;}
+.modal-row{margin-bottom:10px;}
+.modal-label{font-size:15px;color:#666;margin-bottom:3px;}
+.modal-input{width:100%;padding:6px 8px;border:1px solid #ddd;border-radius:6px;font-size:14px;}
+.modal-input:focus{outline:none;border-color:#378ADD;}
+.modal-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:14px;}
+.modal-btn{padding:6px 16px;border-radius:6px;font-size:14px;}
+.modal-btn.cancel{border:1px solid #ddd;background:#fff;color:#555;}
+.modal-btn.cancel:hover{background:#f0f0f0;}
+.modal-btn.ok{border:1px solid #378ADD;background:#E6F1FB;color:#0C447C;}
+.modal-btn.ok:hover{background:#d0e6f8;}
+.modal-btn.danger{border:1px solid #E74C3C;background:#FDECEA;color:#C0392B;}
+.modal-btn.danger:hover{background:#fcc;}
+.color-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}
+.color-swatch{width:24px;height:24px;border-radius:50%;cursor:pointer;border:2px solid transparent;}
+.color-swatch.selected{border-color:#222;}
+.expr-tag{display:inline-flex;align-items:center;gap:3px;background:#f0f0f0;border-radius:99px;padding:2px 8px;font-size:15px;margin:2px;}
+.expr-tag button{background:none;border:none;color:#aaa;font-size:14px;line-height:1;cursor:pointer;padding:0;}
+#search-modal .search-input{width:100%;padding:8px 10px;border:1px solid #ddd;border-radius:6px;font-size:15px;margin-bottom:8px;}
+#search-modal .search-input:focus{outline:none;border-color:#378ADD;}
+#search-results{max-height:240px;overflow-y:auto;}
+.search-result-item{padding:6px 10px;border-radius:5px;cursor:pointer;font-size:14px;}
+.search-result-item:hover{background:#f5f5f5;}
+.search-result-item .sr-title{font-weight:600;color:#1E3A5F;}
+.search-result-item .sr-id{font-size:14px;color:#aaa;margin-left:6px;}
+
+/* Context menu */
+#ctx-menu{position:fixed;background:#fff;border:1px solid #ddd;border-radius:7px;box-shadow:0 4px 16px rgba(0,0,0,.15);z-index:2000;min-width:150px;padding:4px 0;display:none;}
+.ctx-item{padding:7px 14px;font-size:14px;color:#333;cursor:pointer;}
+.ctx-item:hover{background:#f5f5f5;}
+.ctx-item.danger{color:#C0392B;}
+.ctx-item.danger:hover{background:#FDECEA;}
+.ctx-sep{height:1px;background:#eee;margin:2px 0;}
+
+/* Toast */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 20px;border-radius:99px;font-size:14px;z-index:3000;opacity:0;transition:opacity .2s;pointer-events:none;}
+#toast.show{opacity:1;}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:#ddd;border-radius:3px;}
+::-webkit-scrollbar-thumb:hover{background:#bbb;}
+.card-drag-handle{font-size:11px;color:var(--t-text-muted);cursor:grab;padding:0 3px;flex-shrink:0;user-select:none;}
+.card-drag-handle:hover{color:var(--t-accent);}
+.card.card-drag-over-top{border-top:3px solid var(--t-accent) !important;}
+.card.card-drag-over-bottom{border-bottom:3px solid var(--t-accent) !important;}
+.card.card-dragging{opacity:0.4;}
+.stage-card.card-drag-over-top{border-top:3px solid var(--t-accent) !important;}
+.stage-card.card-drag-over-bottom{border-bottom:3px solid var(--t-accent) !important;}
+.stage-card.card-dragging{opacity:0.4;}
+/* ===== STAGE CARD ===== */
+.stage-card{background:var(--t-bg-card);border:1px solid var(--t-border);border-left:4px solid var(--t-border);border-radius:var(--t-radius);overflow:hidden;flex-shrink:0;}
+.stage-card.focused{border-color:var(--t-accent);box-shadow:0 0 0 2px var(--t-shadow);}
+.stage-field-input{font-size:12px;color:var(--t-text-main);border:none;border-bottom:1px solid var(--t-border);outline:none;background:transparent;padding:2px 3px;font-family:var(--t-font);min-width:30px;flex:1;}
+.stage-field-input:focus{border-bottom-color:var(--t-accent);}
+.stage-card-label{font-size:11px;font-weight:600;color:var(--t-text-muted);flex-shrink:0;}
+.add-stage-btn{display:flex;align-items:center;justify-content:center;gap:4px;padding:7px;border:1px dashed var(--t-border);border-radius:var(--t-radius);color:var(--t-text-muted);font-size:11px;background:none;width:100%;flex-shrink:0;cursor:pointer;}
+.add-stage-btn:hover{background:var(--t-bg-card-hd);}
+</style>
+</head>
+<body>
+
+<div id="toolbar">
+  <span class="app-title">✏️ るーとのべらー（仮）</span>
+  <div class="tb-sep"></div>
+  <div class="tb-group">
+    <button class="tb-btn primary" onclick="saveJSON()">💾 保存</button>
+    <button class="tb-btn primary" onclick="openJSON()">📂 開く</button>
+  </div>
+  <div class="tb-sep"></div>
+  <div class="tb-group">
+    <button class="tb-btn" onclick="undo()" id="btn-undo">↩ Undo</button>
+    <button class="tb-btn" onclick="redo()" id="btn-redo">↪ Redo</button>
+    <button class="tb-btn" onclick="openSearch()">🔍 検索</button>
+  </div>
+  <div class="tb-sep"></div>
+  <div class="tb-group">
+    <button class="tb-btn primary" onclick="openFlowChart()">🔀 フロー図</button>
+  </div>
+  <div class="tb-right">
+    <button class="tb-btn tog-on" id="btn-left-tog" onclick="toggleLeft()">◧ <span id="lbl-left">物語窓 ON</span></button>
+    <button class="tb-btn tog-off" id="btn-right-tog" onclick="toggleRight()">◨ <span id="lbl-right">出力窓 OFF</span></button>
+  </div>
+</div>
+
+<div id="main">
+
+  <!-- LEFT -->
+  <div id="left-panel">
+    <div class="left-tabs">
+      <div class="ltab active" id="ltab-tree" onclick="setLTab('tree')">📋 ツリー</div>
+      <div class="ltab" id="ltab-char" onclick="setLTab('char')">👤 キャラ</div>
+      <div class="ltab" id="ltab-cond" onclick="setLTab('cond')">🔖 条件</div>
+    </div>
+    <div class="tab-pane" id="lpane-tree">
+      <div id="tree-wrap"></div>
+      <div id="multi-delete-bar">
+        <span class="del-count" id="del-count-label"></span>
+        <button class="cancel-btn" onclick="clearMultiSelect()">キャンセル</button>
+        <button class="del-btn" onclick="deleteMultiSelected()">🗑 削除</button>
+      </div>
+    </div>
+    <div class="tab-pane hidden" id="lpane-char">
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+        <div class="char-head">
+          <span class="char-head-label">キャラクター一覧</span>
+          <button class="char-add-btn" onclick="openCharModal()">＋</button>
+        </div>
+        <div id="char-list" style="flex:1;overflow-y:auto;padding:2px 8px 6px;"></div>
+      </div>
+    </div>
+    <div class="tab-pane hidden" id="lpane-cond">
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+        <div class="char-head">
+          <span class="char-head-label">🔖 条件一覧</span>
+        </div>
+        <div id="cond-wrap" style="flex:1;overflow-y:auto;padding:6px 8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CENTER -->
+  <div id="center">
+    <div id="scene-header">
+      <input type="text" id="scene-title-input" placeholder="シーンタイトルを入力..." oninput="onSceneTitleChange(this.value)" onkeydown="onSceneTitleKeydown(event)" onfocus="this.select()">
+      <span class="scene-id-label" id="scene-id-label"></span>
+      <select id="scene-category-select" title="シーン種別" style="font-size:11px;border:1px solid var(--t-border);border-radius:var(--t-radius-sm);padding:2px 6px;color:#555;background:var(--t-bg-card);font-family:inherit;flex-shrink:0;" onchange="onSceneCategoryChange(this.value)">
+        <option value="">種別なし</option>
+      </select>
+      <div class="scene-acts">
+        <span style="font-size:11px;color:#888;white-space:nowrap;flex-shrink:0;">次→</span>
+        <select id="next-scene-select" style="font-size:11px;border:1px solid var(--t-next-border);border-radius:var(--t-radius-sm);padding:2px 6px;color:var(--t-next-hd);background:var(--t-bg-next);max-width:110px;font-family:inherit;" onchange="onNextSceneChange(this.value)">
+          <option value="">（ナレ）</option>
+        </select>
+        <button class="sm-btn" onclick="addLineFromHeader()">＋台詞ナレ</button>
+        <button class="sm-btn" onclick="addChoiceBlock()">＋選択肢</button>
+        <button class="sm-btn" onclick="addStageCardFromHeader()">＋演出</button>
+        <button class="sm-btn danger" onclick="deleteCurrentScene()">🗑 シーン削除</button>
+      </div>
+    </div>
+    <div id="card-bulk-bar">
+      <span class="bulk-label" id="bulk-count-label"></span>
+      <select id="bulk-char-select" onchange="applyBulkChar(this.value)">
+        <option value="">キャラを選択...</option>
+      </select>
+      <button class="bulk-cancel" onclick="clearCardSelection()">キャンセル</button>
+    </div>
+    <div id="cards-wrap"></div>
+    <div id="scene-footer">
+      <span id="nf-scene">シーン: —</span>
+      <span id="nf-pos">行: —</span>
+      <span>Shift+Enter: 行追加</span>
+      <div class="nf-right">
+        <span id="nf-autosave">自動保存 ● ON</span>
+        <span id="nf-time">—</span>
+        <span>Alt+Enter: 次のシーンへ接続</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div id="right-panel">
+    <!-- ★ 2タブ構成 -->
+    <div class="right-tabs">
+      <div class="rtab active" id="rtab-preview" onclick="setRTab('preview')">👁 プレビュー</div>
+      <div class="rtab" id="rtab-output" onclick="setRTab('output')">📄 出力</div>
+      <div class="rtab" id="rtab-settings" onclick="setRTab('settings')">⚙️ 設定</div>
+    </div>
+
+    <!-- プレビュータブ -->
+    <div class="rpane active" id="rpane-preview">
+      <div class="preview-area" id="preview-body" style="flex:1;overflow-y:auto;"></div>
+      <div class="pv-nav">
+        <button class="pv-nav-btn" onclick="previewPrev()">← 前</button>
+        <span class="pv-nav-pos" id="pv-pos">— / —</span>
+        <button class="pv-nav-btn" onclick="previewNext()">次 →</button>
+      </div>
+    </div>
+
+    <!-- 出力タブ -->
+    <div class="rpane" id="rpane-output">
+      <!-- 台本生成 -->
+      <div class="gen-area">
+        <div class="out-sub-label">台本テキスト生成</div>
+        <select class="out-range-select" id="out-range" onchange="onRangeChange()">
+          <option value="all">全体</option>
+          <option value="scene">現在シーン</option>
+          <option value="char">キャラ別</option>
+        </select>
+        <select class="out-char-select" id="out-char-select"></select>
+        <button class="out-btn" onclick="generateOutput()">📄 台本を生成</button>
+        <textarea class="out-textarea" id="out-textarea" readonly placeholder="ここに台本が出力されます..."></textarea>
+        <button class="out-btn" onclick="copyOutput()">📋 コピー</button>
+        <button class="out-btn" onclick="copyRichOutput()">🎨 書式付きコピー</button>
+        <button class="out-btn green" onclick="downloadOutput()" style="margin-top:3px;">⬇️ テキスト保存</button>
+        <!-- CSV生成 -->
+        <div class="out-sub-label">CSV出力</div>
+        <button class="out-btn green" onclick="generateCSV()">📊 CSV生成・保存</button>
+      </div>
+    </div>
+
+    <!-- 設定タブ -->
+    <div class="rpane" id="rpane-settings">
+      <!-- テーマ選択 -->
+      <div class="setting-section">
+        <div class="setting-section-label">🎨 テーマ</div>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
+            <input type="radio" name="theme" value="default" checked onchange="setTheme(this.value)"> モダン（標準）
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
+            <input type="radio" name="theme" value="lightbrown" onchange="setTheme(this.value)"> LightBrown
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
+            <input type="radio" name="theme" value="black" onchange="setTheme(this.value)"> Black
+          </label>
+        </div>
+      </div>
+      <!-- 出力項目（台本・CSV共通） -->
+      <div class="setting-section">
+        <div class="setting-section-label">📋 出力項目（台本・CSV共通）</div>
+        <div id="csv-fields"></div>
+      </div>
+      <!-- シーン種別の管理 -->
+      <div class="setting-section">
+        <div class="setting-section-label">🏷️ シーン種別の管理</div>
+        <div id="category-manager"></div>
+        <button class="sm-btn" style="margin-top:6px;" onclick="addCategory()">＋ 種別を追加</button>
+      </div>
+      <!-- ショートカット -->
+      <div class="setting-section">
+        <div class="setting-section-label">✏️ セリフ表示設定</div>
+        <div class="setting-row">
+          <div class="setting-label">セリフフォントサイズ（px）</div>
+          <input class="setting-input" type="number" id="set-font-size" value="16" min="10" max="32" style="width:80px;" oninput="applySerifSettings()">
+        </div>
+        <div class="setting-row">
+          <div class="setting-label">折り返し幅（全角文字数）</div>
+          <input class="setting-input" type="number" id="set-wrap-chars" value="15" min="5" max="100" style="width:80px;" oninput="applySerifSettings()">
+        </div>
+      </div>
+      <div class="setting-section">
+        <div class="setting-section-label">⌨️ ショートカットキー</div>
+        <div class="setting-row"><div class="setting-label">次シーン追加＆接続</div><input class="setting-input" value="Alt+Enter" readonly></div>
+        <div class="setting-row"><div class="setting-label">選択肢追加</div><input class="setting-input" value="Ctrl+Enter" readonly></div>
+        <div class="setting-row"><div class="setting-label">保存</div><input class="setting-input" value="Ctrl+S" readonly></div>
+        <div class="setting-row"><div class="setting-label">検索</div><input class="setting-input" value="Ctrl+Shift+F" readonly></div>
+        <div class="setting-row"><div class="setting-label">Undo</div><input class="setting-input" value="Ctrl+Z" readonly></div>
+        <div class="setting-row"><div class="setting-label">Redo</div><input class="setting-input" value="Ctrl+Y" readonly></div>
+        <div class="setting-row"><div class="setting-label">シーン削除</div><input class="setting-input" value="Delete" readonly></div>
+      </div>
+      <!-- リセット -->
+      <div class="setting-section">
+        <div class="setting-section-label">⚠️ データ管理</div>
+        <button class="danger-btn" onclick="resetAll()">全データをリセット</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay hidden" id="char-modal">
+  <div class="modal">
+    <div class="modal-title" id="char-modal-title">キャラクターを追加</div>
+    <div class="modal-row"><div class="modal-label">名前</div><input class="modal-input" id="char-name-input" placeholder="例：真葵子"></div>
+    <div class="modal-row"><div class="modal-label">表示色</div><div class="color-row" id="color-swatches"></div></div>
+    <div class="modal-row">
+      <div class="modal-label">表情（Enterで追加）</div>
+      <input class="modal-input" id="expr-input" placeholder="例：通常" onkeydown="onExprKey(event)">
+      <div id="expr-tags" style="margin-top:6px;"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeCharModal()">キャンセル</button>
+      <button class="modal-btn ok" onclick="saveChar()">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="confirm-modal">
+  <div class="modal">
+    <div class="modal-title" id="confirm-title">確認</div>
+    <div id="confirm-msg" style="font-size:13px;color:#555;margin-bottom:14px;white-space:pre-wrap;"></div>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeConfirm()">キャンセル (Esc)</button>
+      <button class="modal-btn danger" onclick="confirmOK()">実行 (Enter)</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="search-modal">
+  <div class="modal">
+    <div class="modal-title">シーン検索</div>
+    <input class="search-input" id="search-input" placeholder="タイトルまたはIDで検索..." oninput="doSearch(this.value)">
+    <div id="search-results"></div>
+    <div class="modal-actions"><button class="modal-btn cancel" onclick="closeSearch()">閉じる</button></div>
+  </div>
+</div>
+
+<div id="ctx-menu">
+  <div class="ctx-item" onclick="ctxAddCardAbove('dialogue')">↑ 台詞ナレを上に追加</div>
+  <div class="ctx-item" onclick="ctxAddCardBelow('dialogue')">↓ 台詞ナレを下に追加</div>
+  <div class="ctx-item" onclick="ctxAddCardAbove('stage')">↑ 演出を上に追加</div>
+  <div class="ctx-item" onclick="ctxAddCardBelow('stage')">↓ 演出を下に追加</div>
+  <div class="ctx-sep"></div>
+  <div class="ctx-item danger" onclick="ctxDeleteCard()">🗑 この行を削除</div>
+</div>
+
+<div id="toast"></div>
+<input type="file" id="file-input" accept=".json" style="display:none" onchange="loadJSON(event)">
+
+<script>
+// ============================================================
+// STATE
+// ============================================================
+let project = { characters:[], scenes:[], settings:{} };
+let currentSceneId = null;
+let currentCardIdx = 0;
+let previewCardIdx = 0;
+let undoStack = [];   // ★ 修正：正しく50件管理
+let redoStack = [];
+let editingCharId = null;
+let selectedExprs = [];
+let selectedColor = '#E74C3C';
+let confirmCallback = null;
+let ctxCardIdx = null;
+let lastSaveTime = null;
+let sceneCounter = 0; // ★ シーン連番管理
+let selectedSceneIds = new Set(); // 複数選択中のシーンID
+let selectedCardIds = new Set(); // 複数選択中のカードID
+
+const COLORS = ['#E74C3C','#E67E22','#F1C40F','#2ECC71','#1ABC9C','#3498DB','#9B59B6','#E91E63','#795548','#607D8B'];
+// ★ 出力項目（台本・CSV共通）
+const OUTPUT_FIELDS = ['シーン名','種別','台詞文字数','キャラクター','表情','セリフ','ト書き','背景','BGM','SE','選択肢','接続先'];
+
+// ★ シーン種別：色は並び順でパレット循環、定義はproject.settings.categoriesに保持
+const CATEGORY_PALETTE = ['#FFFFFF','#E8F5E9','#E3F2FD','#FFF3E0','#F3E5F5','#E0F2F1','#ECEFF1','#FCE4EC','#FFF9C4','#D7CCC8','#F1F8E9','#E1F5FE'];
+const DEFAULT_CATEGORIES = [
+  {name:'会話', emoji:'💬'},
+  {name:'イベント', emoji:'✨'},
+  {name:'ミニゲーム', emoji:'🎮'},
+  {name:'ショップ', emoji:'🏪'},
+  {name:'ステータス', emoji:'📊'},
+  {name:'メニュー', emoji:'📋'},
+  {name:'システム', emoji:'⚙️'},
+  {name:'エンディング', emoji:'🎬'}
+];
+// 簡易絵文字ピッカー候補（汎用的に幅広く）
+const EMOJI_PICKER_SET = ['💬','✨','🎮','🏪','📊','📋','⚙️','🎬','🎀','💗','⭐','🔥','💡','🎯','🗝️','📖','🏠','🚪','🌙','☀️','🍵','🍰','🎁','💰','⚔️','🛡️','❤️','💔','😀','😢','😡','😴','🎵','📱','💻','🚗','✈️','🌸','🍂','❄️','🌊','🏆','🎲','🃏','🔔','📷','🎨','🧩'];
+
+function getCategories(){
+  if(!project.settings) project.settings={};
+  if(!Array.isArray(project.settings.categories)||!project.settings.categories.length){
+    project.settings.categories=DEFAULT_CATEGORIES.map(c=>({...c}));
+  }
+  return project.settings.categories;
+}
+function findCategory(name){ return name?getCategories().find(c=>c.name===name):null; }
+function categoryEmoji(name){ const c=findCategory(name); return c?c.emoji:''; }
+function categoryColor(name){
+  const cats=getCategories();
+  const idx=cats.findIndex(c=>c.name===name);
+  return idx>=0?CATEGORY_PALETTE[idx%CATEGORY_PALETTE.length]:null;
+}
+
+function uid(){ return 'id_'+Date.now()+'_'+Math.random().toString(36).slice(2,7); }
+
+// 使われていない最小の番号を返す
+function nextSceneNumber(){
+  const used = new Set();
+  project.scenes.forEach(s=>{
+    const m = s.title && s.title.match(/^新しいシーン(\d+)$/);
+    if(m) used.add(parseInt(m[1]));
+  });
+  let n = 1;
+  while(used.has(n)) n++;
+  return String(n).padStart(3,'0');
+}
+
+// 親タイトルベースの枝番タイトルを採番（例：「導入」→「導入-1」「導入-2」）
+function nextBranchTitle(parentTitle){
+  const base=(parentTitle&&parentTitle.trim())?parentTitle.trim():'新しいシーン'+nextSceneNumber();
+  const used=new Set();
+  // 正規表現の特殊文字をエスケープ
+  const esc=base.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const re=new RegExp('^'+esc+'-(\\d+)$');
+  project.scenes.forEach(s=>{
+    const m=s.title&&s.title.match(re);
+    if(m) used.add(parseInt(m[1]));
+  });
+  let n=1;
+  while(used.has(n)) n++;
+  return base+'-'+n;
+}
+
+// ============================================================
+// ★ UNDO/REDO 修正版（50件を正確に管理）
+// ============================================================
+function snapshot(){
+  if(!project.scenes) project.scenes=[];
+  if(!project.characters) project.characters=[];
+  const s = JSON.stringify({project, currentSceneId});
+  undoStack.push(s);
+  if(undoStack.length > 50) undoStack.shift();
+  redoStack = [];
+  updateUndoButtons();
+}
+function undo(){
+  if(!undoStack.length){ toast('これ以上元に戻せません'); return; }
+  // 現在状態をredoに積む
+  redoStack.push(JSON.stringify({project, currentSceneId}));
+  if(redoStack.length > 50) redoStack.shift();
+  // undoから復元
+  const s = JSON.parse(undoStack.pop());
+  project = s.project;
+  currentSceneId = s.currentSceneId;
+  currentCardIdx = 0; previewCardIdx = 0;
+  renderAll();
+  updateUndoButtons();
+  toast('元に戻しました（残り'+undoStack.length+'回）');
+}
+function redo(){
+  if(!redoStack.length){ toast('これ以上やり直せません'); return; }
+  undoStack.push(JSON.stringify({project, currentSceneId}));
+  if(undoStack.length > 50) undoStack.shift();
+  const s = JSON.parse(redoStack.pop());
+  project = s.project;
+  currentSceneId = s.currentSceneId;
+  currentCardIdx = 0; previewCardIdx = 0;
+  renderAll();
+  updateUndoButtons();
+  toast('やり直しました');
+}
+function updateUndoButtons(){
+  document.getElementById('btn-undo').style.opacity = undoStack.length?'1':'0.4';
+  document.getElementById('btn-redo').style.opacity = redoStack.length?'1':'0.4';
+}
+
+// ============================================================
+// RENDER ALL
+// ============================================================
+function renderAll(){
+  renderTree();
+  renderCharList();
+  renderCards();
+  renderPreview();
+  updateFooter();
+  renderCategoryManager();
+}
+
+// ============================================================
+// TREE
+// ============================================================
+function renderTree(){
+  const wrap = document.getElementById('tree-wrap');
+  wrap.innerHTML = '';
+  if(!project.scenes.length){
+    const btn = document.createElement('button');
+    btn.className='add-scene-btn';
+    btn.innerHTML='＋ 最初のシーンを追加';
+    btn.onclick=addNewScene;
+    wrap.appendChild(btn);
+    return;
+  }
+  project.scenes.forEach(scene=>{
+    const row = document.createElement('div');
+    const isEnd=scene.title&&/END|エンド|end/i.test(scene.title);
+    const hasChoice=scene.choices&&scene.choices.length>0;
+    const isMultiSel = selectedSceneIds.has(scene.id);
+    row.className='scene-row'
+      +(scene.id===currentSceneId&&!isMultiSel?' active':'')
+      +(isEnd?' end-scene':'')
+      +(isMultiSel?' multi-selected':'');
+    // ドラッグハンドル
+    const handle = document.createElement('span');
+    handle.className='drag-handle';
+    handle.textContent='⠿';
+    handle.title='ドラッグして並び替え';
+    const icon = document.createElement('span');
+    icon.style.cssText='font-size:11px;flex-shrink:0;margin-right:2px;';
+    const isFinal = !!scene.isFinal;
+    const stateIcon = isFinal ? '🏁' : hasChoice ? '🔀' : '▶';
+    const catIcon = categoryEmoji(scene.category);
+    icon.textContent = catIcon ? (catIcon+stateIcon) : stateIcon;
+    const title = document.createElement('span');
+    title.className='nr-title';
+    title.textContent = scene.title||'（無題）';
+    row.appendChild(handle);
+    row.appendChild(icon);
+    row.appendChild(title);
+    // ドラッグ＆ドロップ設定
+    row.draggable=true;
+    row.dataset.sceneId=scene.id;
+    row.addEventListener('dragstart',e=>{
+      // ドラッグ対象が複数選択に含まれるなら選択中全IDを、そうでなければ単体IDを転送
+      let ids;
+      if(selectedSceneIds.size>0 && selectedSceneIds.has(scene.id)){
+        // project.scenesの並び順で整列したID配列
+        ids=project.scenes.filter(s=>selectedSceneIds.has(s.id)).map(s=>s.id);
+      } else {
+        ids=[scene.id];
+      }
+      e.dataTransfer.setData('text/plain', ids.join(','));
+      e.dataTransfer.effectAllowed='move';
+      setTimeout(()=>row.classList.add('dragging'),0);
+    });
+    row.addEventListener('dragend',()=>{
+      row.classList.remove('dragging');
+      document.querySelectorAll('.scene-row.drag-over').forEach(r=>r.classList.remove('drag-over'));
+    });
+    row.addEventListener('dragover',e=>{
+      e.preventDefault();
+      e.dataTransfer.dropEffect='move';
+      document.querySelectorAll('.scene-row.drag-over').forEach(r=>r.classList.remove('drag-over'));
+      row.classList.add('drag-over');
+    });
+    row.addEventListener('dragleave',()=>row.classList.remove('drag-over'));
+    row.addEventListener('drop',e=>{
+      e.preventDefault();
+      row.classList.remove('drag-over');
+      const data=e.dataTransfer.getData('text/plain');
+      const fromIds=data.split(',').filter(Boolean);
+      const toId=scene.id;
+      if(!fromIds.length) return;
+      // ドロップ先が移動対象自身なら無効
+      if(fromIds.includes(toId)) return;
+      snapshot();
+      // 移動対象を元順序のまま抜き出す
+      const moving=project.scenes.filter(s=>fromIds.includes(s.id));
+      const rest=project.scenes.filter(s=>!fromIds.includes(s.id));
+      // ドロップ先シーンの直前に挿入
+      const toIdx=rest.findIndex(s=>s.id===toId);
+      if(toIdx<0){ return; }
+      rest.splice(toIdx,0,...moving);
+      project.scenes=rest;
+      renderTree();
+      toast(moving.length>1?moving.length+'件のシーンを移動しました':'シーンを移動しました');
+    });
+    // 複数選択対応クリック
+    row.onclick=(e)=>{
+      if(e.ctrlKey||e.metaKey){
+        // Ctrl+クリック：トグル選択
+        e.preventDefault();
+        if(selectedSceneIds.has(scene.id)){
+          selectedSceneIds.delete(scene.id);
+        } else {
+          selectedSceneIds.add(scene.id);
+        }
+        updateMultiSelectUI();
+      } else if(e.shiftKey && currentSceneId && selectedSceneIds.size===0){
+        // Shift+クリック：範囲選択
+        e.preventDefault();
+        const ids = project.scenes.map(s=>s.id);
+        const fromIdx = ids.indexOf(currentSceneId);
+        const toIdx = ids.indexOf(scene.id);
+        const start = Math.min(fromIdx,toIdx);
+        const end = Math.max(fromIdx,toIdx);
+        for(let i=start;i<=end;i++) selectedSceneIds.add(ids[i]);
+        updateMultiSelectUI();
+      } else {
+        // 通常クリック：単一選択・複数選択解除
+        if(selectedSceneIds.size>0) clearMultiSelect();
+        selectScene(scene.id);
+      }
+    };
+    wrap.appendChild(row);
+    // Choice branches
+    if(scene.choices&&scene.choices.length){
+      scene.choices.forEach((ch,ci)=>{
+        const br = document.createElement('div');
+        br.className='choice-branch';
+        const sym = document.createElement('span');
+        sym.style.color='#ccc';
+        sym.textContent = ci===scene.choices.length-1?'└':'├';
+        const lbl = document.createElement('span');
+        lbl.style.cssText='flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+        lbl.textContent = ch.label||'（選択肢）';
+        const arr = document.createElement('span');
+        arr.style.color='#bbb';
+        arr.textContent=' → ';
+        const tgt = document.createElement('span');
+        tgt.className='cb-target';tgt.style.fontSize='11px';
+        const ts = project.scenes.find(s=>s.id===ch.targetSceneId);
+        tgt.textContent = ts?ts.title:'（未接続）';
+        br.appendChild(sym); br.appendChild(lbl); br.appendChild(arr); br.appendChild(tgt);
+        br.onclick=()=>{ if(ch.targetSceneId) selectScene(ch.targetSceneId); };
+        wrap.appendChild(br);
+      });
+    }
+  });
+  const btn = document.createElement('button');
+  btn.className='add-scene-btn';
+  btn.innerHTML='＋ シーンを追加';
+  btn.onclick=addNewScene;
+  wrap.appendChild(btn);
+}
+
+// ============================================================
+// CARD DRAG & DROP
+// ============================================================
+let dragCardId=null;
+
+function setupCardDnD(card,line,scene){
+  card.draggable=true;
+  card.addEventListener('dragstart',e=>{
+    // 複数選択中かつこのカードが選択中ならまとめて移動
+    dragCardId=line.id;
+    e.dataTransfer.setData('text/plain',line.id);
+    e.dataTransfer.effectAllowed='move';
+    setTimeout(()=>card.classList.add('card-dragging'),0);
+  });
+  card.addEventListener('dragend',()=>{
+    card.classList.remove('card-dragging');
+    document.querySelectorAll('.card-drag-over-top,.card-drag-over-bottom')
+      .forEach(c=>{c.classList.remove('card-drag-over-top','card-drag-over-bottom');});
+    dragCardId=null;
+  });
+  card.addEventListener('dragover',e=>{
+    e.preventDefault();
+    e.dataTransfer.dropEffect='move';
+    document.querySelectorAll('.card-drag-over-top,.card-drag-over-bottom')
+      .forEach(c=>{c.classList.remove('card-drag-over-top','card-drag-over-bottom');});
+    const rect=card.getBoundingClientRect();
+    const mid=rect.top+rect.height/2;
+    card.classList.add(e.clientY<mid?'card-drag-over-top':'card-drag-over-bottom');
+  });
+  card.addEventListener('dragleave',()=>{
+    card.classList.remove('card-drag-over-top','card-drag-over-bottom');
+  });
+  card.addEventListener('drop',e=>{
+    e.preventDefault();
+    card.classList.remove('card-drag-over-top','card-drag-over-bottom');
+    const fromId=e.dataTransfer.getData('text/plain');
+    const toId=line.id;
+    if(fromId===toId) return;
+    const rect=card.getBoundingClientRect();
+    const insertBefore=e.clientY<rect.top+rect.height/2;
+    snapshot();
+    // 移動するカードIDリスト（複数選択中はまとめて）
+    const moveIds=selectedCardIds.size>0&&selectedCardIds.has(fromId)
+      ?[...selectedCardIds]:([fromId]);
+    const moved=scene.lines.filter(l=>moveIds.includes(l.id));
+    const rest=scene.lines.filter(l=>!moveIds.includes(l.id));
+    const toIdx=rest.findIndex(l=>l.id===toId);
+    if(toIdx<0) return;
+    const insertIdx=insertBefore?toIdx:toIdx+1;
+    rest.splice(insertIdx,0,...moved);
+    scene.lines=rest;
+    selectedCardIds.clear();
+    renderCards(); renderPreview(); updateCardBulkBar();
+    toast(moveIds.length>1?moveIds.length+'枚を移動しました':'カードを移動しました');
+  });
+}
+
+// ============================================================
+// CARD MULTI SELECT
+// ============================================================
+function updateCardBulkBar(){
+  const bar=document.getElementById('card-bulk-bar');
+  const label=document.getElementById('bulk-count-label');
+  const sel=document.getElementById('bulk-char-select');
+  if(!bar) return;
+  if(selectedCardIds.size>0){
+    bar.classList.add('show');
+    label.textContent=selectedCardIds.size+'枚選択中';
+    // キャラ選択肢を更新
+    sel.innerHTML='<option value="">キャラを選択...</option>';
+    // （ナレ）を先頭に追加
+    const nareO=document.createElement('option');
+    nareO.value='__nare__'; nareO.textContent='（ナレ）';
+    sel.appendChild(nareO);
+    project.characters.forEach(c=>{
+      const o=document.createElement('option');
+      o.value=c.id; o.textContent=c.name;
+      sel.appendChild(o);
+    });
+  } else {
+    bar.classList.remove('show');
+  }
+}
+function applyBulkChar(charId){
+  if(!charId||!currentSceneId) return;
+  const scene=project.scenes.find(s=>s.id===currentSceneId);
+  if(!scene) return;
+  snapshot();
+  const isNare=charId==='__nare__';
+  const char=isNare?null:project.characters.find(c=>c.id===charId);
+  scene.lines.forEach(line=>{
+    if(selectedCardIds.has(line.id)){
+      line.characterId=isNare?'':charId;
+      line.expression=isNare?'':(char&&char.expressions&&char.expressions.length)?char.expressions[0]:'';
+    }
+  });
+  selectedCardIds.clear();
+  updateCardBulkBar();
+  renderCards(); renderPreview();
+  toast('キャラを一括設定しました');
+  document.getElementById('bulk-char-select').value='';
+}
+function clearCardSelection(){
+  selectedCardIds.clear();
+  updateCardBulkBar();
+  renderCards();
+}
+
+// ============================================================
+// MULTI SELECT
+// ============================================================
+function updateMultiSelectUI(){
+  const bar = document.getElementById('multi-delete-bar');
+  const label = document.getElementById('del-count-label');
+  if(selectedSceneIds.size>0){
+    bar.classList.add('show');
+    label.textContent = selectedSceneIds.size+'件選択中';
+  } else {
+    bar.classList.remove('show');
+  }
+  renderTree();
+}
+
+function clearMultiSelect(){
+  selectedSceneIds.clear();
+  updateMultiSelectUI();
+}
+
+function deleteMultiSelected(){
+  if(!selectedSceneIds.size) return;
+  const count = selectedSceneIds.size;
+  openConfirm(`選択中の${count}件のシーンを削除しますか？\n（Undoで元に戻せます）`, ()=>{
+    snapshot();
+    // 参照を切断してから削除（選択肢自体は残し、接続先のみ解除）
+    project.scenes.forEach(s=>{
+      if(selectedSceneIds.has(s.nextSceneId)) s.nextSceneId=null;
+      if(s.choices) s.choices.forEach(c=>{ if(selectedSceneIds.has(c.targetSceneId)) c.targetSceneId=null; });
+    });
+    project.scenes = project.scenes.filter(s=>!selectedSceneIds.has(s.id));
+    // currentSceneIdが削除された場合は先頭に
+    if(selectedSceneIds.has(currentSceneId)){
+      currentSceneId = project.scenes.length ? project.scenes[0].id : null;
+    }
+    selectedSceneIds.clear();
+    updateMultiSelectUI(); // バーを非表示にする
+    renderAll();
+    toast(`${count}件のシーンを削除しました`);
+  });
+}
+
+// ============================================================
+// SCENE OPERATIONS
+// ============================================================
+function selectScene(id){
+  currentSceneId=id; currentCardIdx=0; previewCardIdx=0;
+  selectedCardIds.clear(); updateCardBulkBar();
+  renderTree(); renderCards(); renderPreview(); updateFooter();
+}
+
+// ★ シーン追加：連番付き＋空カード自動生成
+function addNewScene(){
+  try{
+    if(!project.scenes) project.scenes=[];
+    snapshot();
+    const num = nextSceneNumber();
+    const scene={
+      id:uid(),
+      title:'新しいシーン'+num,
+      nextSceneId:null,
+      lines:[
+        {id:uid(),type:'stage',background:'',bgm:'',se:''},
+        {id:uid(),type:'dialogue',characterId:'',expression:'',text:'',direction:'',isThought:false}
+      ],
+      choices:[]
+    };
+    project.scenes.push(scene);
+    selectScene(scene.id);
+    renderTree();
+    setTimeout(()=>{ const ti=document.getElementById('scene-title-input'); if(ti){ ti.focus(); ti.select(); }},50);
+    toast('シーン'+num+'を追加しました');
+  }catch(e){ console.error('addNewScene error:',e); toast('エラーが発生しました: '+e.message); }
+}
+
+function deleteCurrentScene(){
+  if(!currentSceneId) return;
+  const scene=project.scenes.find(s=>s.id===currentSceneId);
+  if(!scene) return;
+  openConfirm(`「${scene.title}」を削除しますか？\n（Undoで元に戻せます）`,()=>{
+    snapshot();
+    project.scenes.forEach(s=>{
+      if(s.nextSceneId===currentSceneId) s.nextSceneId=null;
+      if(s.choices) s.choices.forEach(c=>{ if(c.targetSceneId===currentSceneId) c.targetSceneId=null; });
+    });
+    project.scenes=project.scenes.filter(s=>s.id!==currentSceneId);
+    currentSceneId=project.scenes.length?project.scenes[0].id:null;
+    renderAll();
+    toast('シーンを削除しました');
+  });
+}
+
+
+// ============================================================
+// 前のシーン（逆引き：このシーンへ来る接続元）
+// ============================================================
+function buildPrevSceneBlock(scene){
+  const block=document.createElement('div');
+  block.className='prev-scene-block';
+  const label=document.createElement('span');
+  label.className='psb-label';
+  label.textContent='← 前のシーン：';
+  block.appendChild(label);
+  // このシーンを指している接続元を収集（nextSceneId または 選択肢の接続先）
+  const sources=[];
+  project.scenes.forEach(s=>{
+    if(s.id===scene.id) return;
+    let via=null;
+    if(s.nextSceneId===scene.id) via='接続';
+    if(s.choices&&s.choices.some(c=>c.targetSceneId===scene.id)) via=via?'接続/選択肢':'選択肢';
+    if(via) sources.push({scene:s,via});
+  });
+  if(!sources.length){
+    const none=document.createElement('span');
+    none.className='psb-none';
+    none.textContent='（なし）';
+    block.appendChild(none);
+  } else {
+    sources.forEach(src=>{
+      const chip=document.createElement('span');
+      chip.className='prev-scene-chip';
+      chip.textContent=(src.scene.title||'（無題）');
+      chip.title=src.via+'でこのシーンへ';
+      chip.onclick=()=>{ if(selectedSceneIds.size>0) clearMultiSelect(); selectScene(src.scene.id); };
+      block.appendChild(chip);
+    });
+  }
+  return block;
+}
+
+// ============================================================
+// 次のシーン接続
+// ============================================================
+function buildNextSceneBlock(scene){
+  const block=document.createElement('div');
+  block.className='next-scene-block';
+
+  // ヘッダー
+  const hd=document.createElement('div');
+  hd.className='next-scene-hd';
+  hd.style.cssText='display:flex;align-items:center;justify-content:space-between;';
+  const hdLeft=document.createElement('span');
+  hdLeft.textContent='→ 次のシーンへの接続';
+  const finalLabel=document.createElement('label');
+  finalLabel.style.cssText='display:flex;align-items:center;gap:4px;font-size:11px;color:var(--t-text-muted);cursor:pointer;font-weight:normal;';
+  const finalCb=document.createElement('input');
+  finalCb.type='checkbox';
+  finalCb.checked=!!scene.isFinal;
+  finalCb.onchange=e=>{ snapshot(); scene.isFinal=e.target.checked; renderTree(); };
+  finalLabel.appendChild(finalCb);
+  finalLabel.appendChild(document.createTextNode('最終シーン'));
+  hd.appendChild(hdLeft); hd.appendChild(finalLabel);
+  block.appendChild(hd);
+
+  const currentNext=project.scenes.find(s=>s.id===scene.nextSceneId);
+
+  // 排他：選択肢を持つシーンは選択肢で分岐するため、自動接続(nextSceneId)は設定不可
+  if(scene.choices && scene.choices.length){
+    const note=document.createElement('div');
+    note.className='next-scene-row';
+    note.style.cssText='font-size:11px;color:var(--t-text-muted);padding:4px 0;';
+    note.textContent='※ このシーンは選択肢で分岐します（自動接続なし）。一本道にしたい場合は選択肢を削除してください。';
+    block.appendChild(note);
+    return block;
+  }
+
+  if(scene.nextSceneId && currentNext){
+    // 接続済みの場合：接続先を表示＋変更・解除ボタン
+    const row=document.createElement('div');
+    row.className='next-scene-row';
+    const lbl=document.createElement('span');
+    lbl.className='next-scene-label';
+    lbl.textContent='接続先：';
+    const sel=document.createElement('select');
+    sel.className='next-scene-select';
+    // none option
+    const noneO=document.createElement('option');
+    noneO.value=''; noneO.textContent='（接続なし）';
+    sel.appendChild(noneO);
+    project.scenes.filter(s=>s.id!==currentSceneId).forEach(s=>{
+      const o=document.createElement('option');
+      o.value=s.id; o.textContent=s.title||'無題';
+      if(s.id===scene.nextSceneId) o.selected=true;
+      sel.appendChild(o);
+    });
+    sel.onchange=e=>{ snapshot(); scene.nextSceneId=e.target.value||null; renderCards(); renderTree(); };
+    row.appendChild(lbl); row.appendChild(sel);
+    block.appendChild(row);
+  } else {
+    // 未接続の場合：既存シーンに接続 or 新規シーンを追加
+    const row=document.createElement('div');
+    row.className='next-scene-row';
+    const lbl=document.createElement('span');
+    lbl.className='next-scene-label';
+    lbl.textContent='接続先：';
+    const sel=document.createElement('select');
+    sel.className='next-scene-select';
+    const noneO=document.createElement('option');
+    noneO.value=''; noneO.textContent='シーンを選択...';
+    sel.appendChild(noneO);
+    project.scenes.filter(s=>s.id!==currentSceneId).forEach(s=>{
+      const o=document.createElement('option');
+      o.value=s.id; o.textContent=s.title||'無題';
+      sel.appendChild(o);
+    });
+    // 選択した瞬間に即接続
+    sel.onchange=e=>{
+      if(!e.target.value) return;
+      snapshot();
+      scene.nextSceneId=e.target.value;
+      renderCards(); renderTree();
+      toast('シーンを接続しました');
+    };
+    row.appendChild(lbl); row.appendChild(sel);
+    block.appendChild(row);
+
+    // 新規シーンを追加して接続
+    const newBtn=document.createElement('button');
+    newBtn.className='next-scene-new-btn';
+    newBtn.innerHTML='＋ 新しいシーンを追加して接続　<span style="font-size:9px;color:var(--t-text-muted);">Alt+Enter</span>';
+    newBtn.onclick=()=>addNextScene(scene);
+    block.appendChild(newBtn);
+  }
+  return block;
+}
+
+function addNextScene(scene){
+  snapshot();
+  const num=nextSceneNumber();
+  const newScene={
+    id:uid(), title:'新しいシーン'+num, nextSceneId:null,
+    lines:[
+      {id:uid(),type:'stage',background:'',bgm:'',se:''},
+      {id:uid(),type:'dialogue',characterId:'',expression:'',text:'',direction:'',isThought:false}
+    ],
+    choices:[]
+  };
+  const parentIdx=project.scenes.findIndex(s=>s.id===scene.id);
+  if(parentIdx>=0) project.scenes.splice(parentIdx+1,0,newScene);
+  else project.scenes.push(newScene);
+  scene.nextSceneId=newScene.id;
+  selectScene(newScene.id);
+  renderTree();
+  toast('シーン'+num+'を追加して接続しました');
+  setTimeout(()=>{ const ti=document.getElementById('scene-title-input'); if(ti){ti.focus();ti.select();} },50);
+}
+
+function onNextSceneChange(val){
+  if(!currentSceneId) return;
+  const scene=project.scenes.find(s=>s.id===currentSceneId);
+  if(!scene) return;
+  snapshot();
+  scene.nextSceneId=val||null;
+  renderCards(); renderTree();
+}
+
+function updateNextSceneSelect(scene){
+  const sel=document.getElementById('next-scene-select');
+  if(!sel) return;
+  sel.innerHTML='';
+  const noneO=document.createElement('option');
+  noneO.value=''; noneO.textContent='（次のシーンなし）';
+  sel.appendChild(noneO);
+  project.scenes.filter(s=>s.id!==currentSceneId).forEach(s=>{
+    const o=document.createElement('option');
+    o.value=s.id; o.textContent=s.title||'無題';
+    if(s.id===scene.nextSceneId) o.selected=true;
+    sel.appendChild(o);
+  });
+}
+
+function updateCategorySelect(scene){
+  const sel=document.getElementById('scene-category-select');
+  if(!sel) return;
+  sel.innerHTML='';
+  const noneO=document.createElement('option');
+  noneO.value=''; noneO.textContent='種別なし';
+  sel.appendChild(noneO);
+  getCategories().forEach(cat=>{
+    const o=document.createElement('option');
+    o.value=cat.name; o.textContent=cat.emoji+' '+cat.name;
+    if(scene.category===cat.name) o.selected=true;
+    sel.appendChild(o);
+  });
+}
+
+function onSceneCategoryChange(val){
+  const scene=project.scenes.find(s=>s.id===currentSceneId);
+  if(!scene) return;
+  snapshot();
+  scene.category=val||null;
+  renderTree(); renderPreview();
+}
+
+function onSceneTitleKeydown(e){
+  if(e.key==='Enter'){
+    e.preventDefault();
+    const tas=document.querySelectorAll('#cards-wrap .field-textarea');
+    if(tas.length) tas[tas.length-1].focus();
+  }
+  if(e.key==='Tab'){
+    e.preventDefault();
+    // 最初のカードのキャラ選択プルダウンへ
+    const sels=document.querySelectorAll('#cards-wrap .card select');
+    if(sels.length) sels[0].focus();
+  }
+}
+function onSceneTitleChange(val){
+  if(!currentSceneId) return;
+  const scene=project.scenes.find(s=>s.id===currentSceneId);
+  if(!scene) return;
+  scene.title=val;
+  renderTree(); renderPreview();
+}
+
+// ============================================================
+// CARDS
+// ============================================================
+function renderCards(){
+  const wrap=document.getElementById('cards-wrap');
+  wrap.innerHTML='';
+  const sti=document.getElementById('scene-title-input');
+  const sil=document.getElementById('scene-id-label');
+
+  if(!currentSceneId){
+    sti.value=''; sil.textContent='';
+    const es=document.createElement('div');
+    es.className='empty-state';
+    es.innerHTML='<div class="es-icon">📝</div><div class="es-text">左のツリーからシーンを選択するか<br>新しいシーンを追加してください</div>';
+    wrap.appendChild(es);
+    return;
+  }
+  const scene=project.scenes.find(s=>s.id===currentSceneId);
+  if(!scene) return;
+  sti.value=scene.title||'';
+  sil.textContent='ID: '+scene.id;
+  updateNextSceneSelect(scene);
+  updateCategorySelect(scene);
+
+  // Cards
+  scene.lines.forEach((line,i)=>{ wrap.appendChild(buildCard(line,i,scene)); });
+
+  // Choice block
+  if(scene.choices&&scene.choices.length) wrap.appendChild(buildChoiceBlock(scene));
+
+  // Add line button
+  const addBtn=document.createElement('button');
+  addBtn.className='add-card-btn';
+  addBtn.innerHTML='＋ 台詞ナレを追加　<span style="font-size:9px;color:var(--t-text-muted);">Shift+Enter</span>';
+  addBtn.onclick=()=>addLine(scene);
+  wrap.appendChild(addBtn);
+  // 前のシーン（逆引き）→ 次のシーン接続ブロックの順で最下部に配置
+  wrap.appendChild(buildPrevSceneBlock(scene));
+  wrap.appendChild(buildNextSceneBlock(scene));
+
+  // Scroll to focused card
+  setTimeout(()=>{
+    const cards=wrap.querySelectorAll('.card');
+    if(cards[currentCardIdx]) cards[currentCardIdx].scrollIntoView({block:'nearest',behavior:'smooth'});
+  },30);
+}
+
+function buildCard(line,index,scene){
+  // 演出カードと台詞カードを振り分け
+  if(line.type==='stage') return buildStageCard(line,index,scene);
+  return buildDialogueCard(line,index,scene);
+}
+
+function buildStageCard(line,index,scene){
+  const card=document.createElement('div');
+  card.className='stage-card'+(index===currentCardIdx?' focused':'');
+  card.dataset.index=index;
+  card.onclick=()=>{ currentCardIdx=index; previewCardIdx=index; updateCardFocus(); renderPreview(); };
+  setupCardDnD(card,line,scene);
+  // 演出カード：ヘッダー行に番号＋ラベル＋背景BGM SE横並び＋メニュー
+  const hd=document.createElement('div');
+  hd.className='stage-card-hd';
+  hd.style.cssText='display:flex;flex-direction:row;align-items:center;gap:8px;padding:5px 9px;background:var(--t-bg-card-hd);flex-wrap:nowrap;';
+  // ドラッグハンドル
+  const dh=document.createElement('span');
+  dh.className='card-drag-handle'; dh.textContent='⠿';
+  dh.title='ドラッグして移動';
+  hd.appendChild(dh);
+  const num=document.createElement('span');
+  num.className='card-num'; num.textContent=index+1;
+  const lbl=document.createElement('span');
+  lbl.className='stage-card-label'; lbl.textContent='🎬 演出';
+  hd.appendChild(num); hd.appendChild(lbl);
+  [['背景','background'],['BGM','bgm'],['SE','se']].forEach(([lbl2,key])=>{
+    const row=document.createElement('div');
+    row.className='stage-field-row';
+    row.style.cssText='display:flex;align-items:center;gap:3px;flex:1;min-width:80px;';
+    const sl=document.createElement('span');
+    sl.className='stage-field-label'; sl.textContent=lbl2;
+    const si=document.createElement('input');
+    si.className='stage-field-input'; si.type='text';
+    si.value=line[key]||''; si.placeholder='—';
+    si.oninput=e=>{ line[key]=e.target.value; renderPreview(); };
+    si.onfocus=()=>{ currentCardIdx=index; updateCardFocus(); };
+    si.onkeydown=e=>{
+      if(e.shiftKey&&e.key==='Enter'){ return; }
+      if(e.key==='Tab'&&!e.shiftKey){
+        e.preventDefault();
+        const allSubs=Array.from(document.querySelectorAll('#cards-wrap .stage-field-input'));
+        const idx2=allSubs.indexOf(si);
+        if(idx2>=0&&idx2<allSubs.length-1){ allSubs[idx2+1].focus(); }
+        else { focusAfterSE(si); }
+      }
+    };
+    row.appendChild(sl); row.appendChild(si);
+    hd.appendChild(row);
+  });
+  const mb=document.createElement('button');
+  mb.className='card-menu-btn'; mb.textContent='⋯';
+  mb.onclick=e=>{ e.stopPropagation(); showCardCtx(e,index); };
+  hd.appendChild(mb);
+  card.appendChild(hd);
+  return card;
+}
+
+function buildDialogueCard(line,index,scene){
+  const char=project.characters.find(c=>c.id===line.characterId);
+  const card=document.createElement('div');
+  const isCardSel = selectedCardIds.has(line.id);
+  card.className='card'+(index===currentCardIdx?' focused':'')+(isCardSel?' card-selected':'');
+  card.dataset.index=index;
+  card.style.borderLeftColor = isCardSel ? 'var(--t-accent)' : (char ? char.color : 'var(--t-border)');
+  setupCardDnD(card,line,scene);
+  card.onclick=()=>{ currentCardIdx=index; previewCardIdx=index; updateCardFocus(); renderPreview(); };
+  const hd=document.createElement('div');
+  hd.className='card-hd';
+  // ドラッグハンドル
+  const dh=document.createElement('span');
+  dh.className='card-drag-handle'; dh.textContent='⠿';
+  dh.title='ドラッグして移動';
+  hd.appendChild(dh);
+  // チェックボックスで選択
+  const selCb=document.createElement('input');
+  selCb.type='checkbox';
+  selCb.checked=isCardSel;
+  selCb.title='選択（Ctrl+クリックで複数選択）';
+  selCb.style.cssText='cursor:pointer;width:14px;height:14px;flex-shrink:0;accent-color:var(--t-accent);';
+  selCb.onclick=e=>{
+    e.stopPropagation();
+    if(e.ctrlKey||e.metaKey){
+      if(selectedCardIds.has(line.id)) selectedCardIds.delete(line.id);
+      else selectedCardIds.add(line.id);
+    } else {
+      if(selectedCardIds.has(line.id)&&selectedCardIds.size===1){
+        selectedCardIds.clear();
+      } else {
+        selectedCardIds.clear();
+        selectedCardIds.add(line.id);
+      }
+    }
+    updateCardBulkBar();
+    renderCards();
+  };
+  hd.appendChild(selCb);
+  const csel=document.createElement('select');
+  csel.style.cssText='border:1px solid var(--t-border);border-radius:4px;background:var(--t-bg-input);font-size:12px;font-weight:600;color:'+(char?char.color:'var(--t-text-muted)')+';cursor:pointer;font-family:inherit;max-width:100px;padding:1px 4px;transition:box-shadow .1s;';
+  const noneO=document.createElement('option'); noneO.value=''; noneO.textContent='（ナレ）';
+  csel.appendChild(noneO);
+  project.characters.forEach(c=>{
+    const o=document.createElement('option'); o.value=c.id; o.textContent=c.name;
+    if(c.id===line.characterId) o.selected=true;
+    csel.appendChild(o);
+  });
+  csel.onchange=e=>{
+    snapshot();
+    line.characterId=e.target.value;
+    // 表情の先頭を自動設定
+    const selectedChar=project.characters.find(c=>c.id===e.target.value);
+    line.expression=(selectedChar&&selectedChar.expressions&&selectedChar.expressions.length)
+      ? selectedChar.expressions[0] : '';
+    renderCards(); renderPreview();
+  };
+  csel.onkeydown=e=>{
+    if(e.key==='Tab'&&!e.shiftKey){
+      e.preventDefault();
+      const card2=csel.closest('.card');
+      const sels=Array.from(card2.querySelectorAll('select'));
+      const myIdx=sels.indexOf(csel);
+      if(myIdx<sels.length-1){ sels[myIdx+1].focus(); }
+      else { const ta=card2.querySelector('.field-textarea'); if(ta) ta.focus(); }
+    }
+  };
+  hd.appendChild(csel);
+  if(char&&char.expressions&&char.expressions.length){
+    const esel=document.createElement('select');
+    esel.style.cssText='border:1px solid var(--t-border);border-radius:4px;background:var(--t-bg-input);font-size:12px;color:var(--t-text-sub);cursor:pointer;padding:1px 4px;font-family:inherit;transition:box-shadow .1s;';
+    const ne=document.createElement('option'); ne.value=''; ne.textContent='表情';
+    esel.appendChild(ne);
+    char.expressions.forEach(ex=>{
+      const o=document.createElement('option'); o.value=ex; o.textContent=ex;
+      if(ex===line.expression) o.selected=true;
+      esel.appendChild(o);
+    });
+    esel.onchange=e=>{ snapshot(); line.expression=e.target.value; renderPreview(); };
+    esel.onkeydown=e=>{
+      if(e.key==='Tab'&&!e.shiftKey){
+        e.preventDefault();
+        const card2=esel.closest('.card');
+        const ta=card2.querySelector('.field-textarea');
+        if(ta) ta.focus();
+      }
+    };
+    hd.appendChild(esel);
+  }
+  // 思考チェックボックス
+  const thinkWrap=document.createElement('label');
+  thinkWrap.className='thought-check';
+  const thinkCb=document.createElement('input');
+  thinkCb.type='checkbox';
+  thinkCb.checked=!!line.isThought;
+  thinkCb.onchange=e=>{ line.isThought=e.target.checked; renderPreview(); };
+  const thinkLabel=document.createElement('span');
+  thinkLabel.textContent='思考';
+  thinkWrap.appendChild(thinkCb); thinkWrap.appendChild(thinkLabel);
+  hd.appendChild(thinkWrap);
+  // ト書き入力（ヘッダー内）
+  const di=document.createElement('input'); di.className='field-input';
+  di.type='text'; di.value=line.direction||''; di.placeholder='ト書き...';
+  di.style.cssText='flex:1;font-size:11px;min-width:40px;border:none;border-bottom:1px solid var(--t-border);outline:none;background:transparent;padding:1px 4px;font-family:inherit;color:var(--t-text-sub);';
+  di.oninput=e=>{ line.direction=e.target.value; renderPreview(); };
+  di.onfocus=()=>{ currentCardIdx=index; updateCardFocus(); };
+  di.onkeydown=e=>{
+    if(e.key==='Tab'&&!e.shiftKey){
+      e.preventDefault();
+      const card2=di.closest('.card');
+      const cards2=document.querySelectorAll('#cards-wrap .card');
+      const cardIdx2=Array.from(cards2).indexOf(card2);
+      const nextCard=cards2[cardIdx2+1];
+      if(nextCard){ const ns=nextCard.querySelector('select,input[type=checkbox]'); if(ns){ns.focus();return;} }
+      const ci=document.querySelectorAll('.choice-text-input');
+      if(ci.length){ci[0].focus();return;}
+      const nss=document.getElementById('next-scene-select');
+      if(nss) nss.focus();
+    }
+  };
+  di.onclick=e=>e.stopPropagation();
+  hd.appendChild(di);
+  const mb=document.createElement('button');
+  mb.className='card-menu-btn'; mb.textContent='⋯';
+  mb.onclick=e=>{ e.stopPropagation(); showCardCtx(e,index); };
+  hd.appendChild(mb);
+  card.appendChild(hd);
+  const bd=document.createElement('div'); bd.className='card-bd';
+  const sr=document.createElement('div'); sr.className='field-row';
+  const sta=document.createElement('textarea'); sta.className='field-textarea';
+  sta.value=line.text||''; sta.placeholder='台詞を入力...';
+  sta.oninput=e=>{ line.text=e.target.value; autoResize(e.target); renderPreview(); };
+  sta.onblur=e=>{
+    const trimmed=e.target.value.replace(/[\r\n]+$/,"");
+    if(trimmed!==e.target.value){
+      e.target.value=trimmed;
+      line.text=trimmed;
+      autoResize(e.target);
+      renderPreview();
+    }
+  };
+  sta.onfocus=()=>{ currentCardIdx=index; previewCardIdx=index; updateCardFocus(); renderPreview(); };
+  sta.onkeydown=e=>{
+    if(e.key==='Tab'&&!e.shiftKey){
+      e.preventDefault();
+      // タブでト書き（ヘッダー内）へ
+      const card2=sta.closest('.card');
+      if(card2){ const hdInput=card2.querySelector('.card-hd .field-input'); if(hdInput){hdInput.focus();return;} }
+    }
+  };
+  // セリフ表示設定を適用
+  if(project.settings&&project.settings.serifFontSize){
+    const fs=project.settings.serifFontSize||16;
+    const wc=project.settings.serifWrapChars||15;
+    sta.style.fontSize=fs+'px';
+    sta.style.maxWidth=(fs*wc)+'px';
+    sta.style.width='100%';
+  }
+  autoResize(sta);
+  sr.appendChild(sta); bd.appendChild(sr);
+  card.appendChild(bd);
+  return card;
+}
+
+
+function updateCardFocus(){
+  document.querySelectorAll('#cards-wrap .card').forEach(c=>{
+    c.classList.toggle('focused',parseInt(c.dataset.index)===currentCardIdx);
+  });
+  updateFooter();
+}
+
+function buildChoiceBlock(scene){
+  const block=document.createElement('div'); block.className='choice-block';
+  const hd=document.createElement('div'); hd.className='choice-hd';
+  hd.innerHTML='<span style="font-size:13px;">🔀</span><span class="choice-hd-label">選択肢</span>';
+  block.appendChild(hd);
+  scene.choices.forEach((ch,ci)=>{
+    const row=document.createElement('div'); row.className='choice-item';
+    row.dataset.choiceIdx=ci;
+    // ドラッグハンドル
+    const handle=document.createElement('span'); handle.className='choice-drag-handle';
+    handle.textContent='⠿'; handle.title='ドラッグで並べ替え';
+    handle.draggable=true;
+    handle.addEventListener('dragstart',e=>{
+      e.dataTransfer.effectAllowed='move';
+      e.dataTransfer.setData('text/choice-idx',String(ci));
+      row.classList.add('choice-dragging');
+    });
+    handle.addEventListener('dragend',()=>{
+      row.classList.remove('choice-dragging');
+      block.querySelectorAll('.choice-drag-over-top,.choice-drag-over-bottom')
+        .forEach(r=>r.classList.remove('choice-drag-over-top','choice-drag-over-bottom'));
+    });
+    row.addEventListener('dragover',e=>{
+      e.preventDefault(); e.dataTransfer.dropEffect='move';
+      const rect=row.getBoundingClientRect();
+      const before=(e.clientY-rect.top)<rect.height/2;
+      block.querySelectorAll('.choice-drag-over-top,.choice-drag-over-bottom')
+        .forEach(r=>r.classList.remove('choice-drag-over-top','choice-drag-over-bottom'));
+      row.classList.add(before?'choice-drag-over-top':'choice-drag-over-bottom');
+    });
+    row.addEventListener('dragleave',()=>{
+      row.classList.remove('choice-drag-over-top','choice-drag-over-bottom');
+    });
+    row.addEventListener('drop',e=>{
+      e.preventDefault();
+      const from=parseInt(e.dataTransfer.getData('text/choice-idx'),10);
+      const rect=row.getBoundingClientRect();
+      const before=(e.clientY-rect.top)<rect.height/2;
+      let to=ci+(before?0:1);
+      if(isNaN(from)||from===ci) { row.classList.remove('choice-drag-over-top','choice-drag-over-bottom'); return; }
+      snapshot();
+      const moved=scene.choices.splice(from,1)[0];
+      if(from<to) to--;
+      scene.choices.splice(to,0,moved);
+      renderCards(); renderTree(); renderPreview();
+    });
+    const ti=document.createElement('input'); ti.className='choice-text-input';
+    ti.type='text'; ti.value=ch.label||''; ti.placeholder='選択肢のテキスト';
+    ti.oninput=e=>{ ch.label=e.target.value; renderTree(); };
+    ti.onkeydown=e=>{
+      if(e.key==='Tab'&&!e.shiftKey){
+        e.preventDefault();
+        sel.focus();
+      }
+    };
+    const arr=document.createElement('span'); arr.className='choice-arrow'; arr.textContent='→';
+    const sel=document.createElement('select'); sel.className='choice-target-select';
+    const nO=document.createElement('option'); nO.value=''; nO.textContent='接続先...';
+    sel.appendChild(nO);
+    project.scenes.filter(s=>s.id!==currentSceneId).forEach(s=>{
+      const o=document.createElement('option'); o.value=s.id; o.textContent=s.title||'無題';
+      if(s.id===ch.targetSceneId) o.selected=true;
+      sel.appendChild(o);
+    });
+    sel.onchange=e=>{ snapshot(); ch.targetSceneId=e.target.value; renderTree(); };
+    // ★ 削除ボタンを見やすく
+    const del=document.createElement('button'); del.className='choice-del-btn';
+    del.textContent='✕';
+    del.onclick=()=>{ snapshot(); scene.choices.splice(ci,1); renderCards(); renderTree(); renderPreview(); };
+    row.appendChild(handle); row.appendChild(ti); row.appendChild(arr); row.appendChild(sel); row.appendChild(del);
+    block.appendChild(row);
+    // 条件UI
+    if(!ch.conditions) ch.conditions=[];
+    const condWrap=document.createElement('div');
+    condWrap.style.cssText='padding:2px 0 4px 8px;';
+    const condId='cond_'+ch.id;
+    condWrap.dataset.condId=condId;
+    const fillCondWrap=(wrap,choice)=>{
+      wrap.innerHTML='';
+      choice.conditions.forEach((cond,condIdx)=>{
+        const cr=document.createElement('div'); cr.className='cond-row';
+        const icon=document.createElement('span'); icon.textContent='🔖'; icon.style.fontSize='11px'; icon.style.flexShrink='0';
+        const ci=document.createElement('input'); ci.className='cond-input';
+        ci.type='text'; ci.value=cond; ci.placeholder='条件を入力...';
+        ci.oninput=e=>{ choice.conditions[condIdx]=e.target.value; renderCondTab(); };
+        const cd=document.createElement('button'); cd.className='cond-del-btn'; cd.textContent='✕';
+        cd.onclick=()=>{
+          snapshot();
+          choice.conditions.splice(condIdx,1);
+          fillCondWrap(wrap,choice);
+          renderCondTab();
+        };
+        cr.appendChild(icon); cr.appendChild(ci); cr.appendChild(cd);
+        wrap.appendChild(cr);
+      });
+      const addCondBtn=document.createElement('button');
+      addCondBtn.className='add-cond-btn';
+      addCondBtn.textContent='🔖 条件を追加';
+      addCondBtn.onclick=()=>{
+        snapshot();
+        choice.conditions.push('');
+        fillCondWrap(wrap,choice);
+        renderCondTab();
+        setTimeout(()=>{
+          const ins=wrap.querySelectorAll('.cond-input');
+          if(ins.length) ins[ins.length-1].focus();
+        },30);
+      };
+      wrap.appendChild(addCondBtn);
+    };
+    fillCondWrap(condWrap,ch);
+    block.appendChild(condWrap);
+  });
+  const addBtn=document.createElement('button'); addBtn.className='add-choice-btn';
+  addBtn.innerHTML='＋ 選択肢を追加';
+  addBtn.onclick=()=>addChoice(scene);
+  block.appendChild(addBtn);
+  return block;
+}
+
+function addLineFromHeader(){
+  if(!currentSceneId) return;
+  const scene=project.scenes.find(s=>s.id===currentSceneId);
+  if(scene) addLine(scene);
+}
+function addStageCardFromHeader(){
+  if(!currentSceneId) return;
+  const scene=project.scenes.find(s=>s.id===currentSceneId);
+  if(scene) addStageCard(scene);
+}
+function addStageCard(scene){
+  if(!scene) return;
+  snapshot();
+  scene.lines.push({id:uid(),type:'stage',background:'',bgm:'',se:''});
+  currentCardIdx=scene.lines.length-1;
+  renderCards(); renderPreview(); updateFooter();
+  setTimeout(()=>{
+    const inputs=document.querySelectorAll('#cards-wrap .stage-field-input');
+    if(inputs.length) inputs[inputs.length-3]&&inputs[inputs.length-3].focus();
+  },40);
+}
+
+function addLine(scene){
+  if(!scene) return;
+  snapshot();
+  scene.lines.push({id:uid(),type:'dialogue',characterId:'',expression:'',text:'',direction:'',isThought:false});
+  currentCardIdx=scene.lines.length-1;
+  renderCards(); renderPreview(); updateFooter();
+  setTimeout(()=>{
+    const tas=document.querySelectorAll('#cards-wrap .field-textarea');
+    if(tas.length) tas[tas.length-1].focus();
+  },40);
+}
+
+function addChoiceBlock(){
+  if(!currentSceneId) return;
+  const scene=project.scenes.find(s=>s.id===currentSceneId);
+  if(scene) addChoice(scene);
+}
+
+function addChoice(scene){
+  snapshot();
+  // 排他：選択肢を持つシーンは自動接続(nextSceneId)を無効化
+  if(scene.nextSceneId) scene.nextSceneId=null;
+  const newScene={id:uid(),title:nextBranchTitle(scene.title),nextSceneId:null,lines:[{id:uid(),type:'stage',background:'',bgm:'',se:''},{id:uid(),type:'dialogue',characterId:'',expression:'',text:'',direction:'',isThought:false}],choices:[]};
+  if(!scene.choices) scene.choices=[];
+  // 挿入位置：親シーンの直後。既に親の選択肢先として直後に並んでいるシーンがあればその後ろへ
+  const parentIdx=project.scenes.findIndex(s=>s.id===scene.id);
+  let insertIdx=project.scenes.length;
+  if(parentIdx>=0){
+    const existingTargets=new Set(scene.choices.map(c=>c.targetSceneId).filter(Boolean));
+    insertIdx=parentIdx+1;
+    // 親の直後から、親の選択肢先になっている連続シーンをスキップ
+    while(insertIdx<project.scenes.length && existingTargets.has(project.scenes[insertIdx].id)){
+      insertIdx++;
+    }
+  }
+  project.scenes.splice(insertIdx,0,newScene);
+  scene.choices.push({id:uid(),label:'',targetSceneId:newScene.id,conditions:[]});
+  renderCards(); renderTree(); renderPreview();
+  setTimeout(()=>{
+    const inputs=document.querySelectorAll('.choice-text-input');
+    if(inputs.length) inputs[inputs.length-1].focus();
+  },40);
+}
+
+function onCardKey(e,index,scene){
+  if(e.shiftKey&&e.key==='Enter'){ return; } // グローバルで処理
+  if(e.key==='Tab'&&!e.shiftKey){
+    e.preventDefault();
+    // 台詞→ト書きへ
+    const card=document.querySelectorAll('#cards-wrap .card')[index];
+    if(card){ const di=card.querySelector('.field-input'); if(di){di.focus();return;} }
+  }
+}
+
+// カード内のTab：SE→次カードのキャラ or 選択肢 or 接続先
+function focusAfterSE(si){
+  const cards=document.querySelectorAll('#cards-wrap .card');
+  const card=si.closest('.card');
+  const cardIdx=Array.from(cards).indexOf(card);
+  const nextCard=cards[cardIdx+1];
+  if(nextCard){ const ns=nextCard.querySelector('select'); if(ns){ns.focus();return;} }
+  const ci=document.querySelectorAll('.choice-text-input');
+  if(ci.length){ci[0].focus();return;}
+  const nss=document.getElementById('next-scene-select');
+  if(nss) nss.focus();
+}
+
+// Card context
+function showCardCtx(e,index){
+  ctxCardIdx=index;
+  const m=document.getElementById('ctx-menu');
+  m.style.display='block';
+  m.style.left=Math.min(e.clientX,window.innerWidth-170)+'px';
+  m.style.top=Math.min(e.clientY,window.innerHeight-130)+'px';
+}
+function ctxAddCardAbove(type='dialogue'){
+  const scene=project.scenes.find(s=>s.id===currentSceneId);
+  if(!scene||ctxCardIdx===null){closeCtx();return;}
+  snapshot();
+  const newLine = type==='stage'
+    ? {id:uid(),type:'stage',background:'',bgm:'',se:''}
+    : {id:uid(),type:'dialogue',characterId:'',expression:'',text:'',direction:'',isThought:false};
+  scene.lines.splice(ctxCardIdx,0,newLine);
+  currentCardIdx=ctxCardIdx; renderCards(); closeCtx();
+}
+function ctxAddCardBelow(type='dialogue'){
+  const scene=project.scenes.find(s=>s.id===currentSceneId);
+  if(!scene||ctxCardIdx===null){closeCtx();return;}
+  snapshot();
+  const newLine = type==='stage'
+    ? {id:uid(),type:'stage',background:'',bgm:'',se:''}
+    : {id:uid(),type:'dialogue',characterId:'',expression:'',text:'',direction:'',isThought:false};
+  scene.lines.splice(ctxCardIdx+1,0,newLine);
+  currentCardIdx=ctxCardIdx+1; renderCards(); closeCtx();
+}
+function ctxDeleteCard(){
+  const scene=project.scenes.find(s=>s.id===currentSceneId);
+  if(!scene||ctxCardIdx===null){closeCtx();return;}
+  snapshot();
+  scene.lines.splice(ctxCardIdx,1);
+  if(currentCardIdx>=scene.lines.length) currentCardIdx=Math.max(0,scene.lines.length-1);
+  renderCards(); renderPreview(); closeCtx();
+}
+function closeCtx(){ document.getElementById('ctx-menu').style.display='none'; }
+document.addEventListener('click',()=>closeCtx());
+
+function autoResize(ta){ ta.style.height='auto'; ta.style.height=ta.scrollHeight+'px'; }
+
+// ============================================================
+// PREVIEW
+// ============================================================
+function renderPreview(){
+  const body=document.getElementById('preview-body');
+  const pos=document.getElementById('pv-pos');
+  body.innerHTML='';
+  if(!currentSceneId){ pos.textContent='— / —'; return; }
+  const scene=project.scenes.find(s=>s.id===currentSceneId);
+  if(!scene){ pos.textContent='— / —'; return; }
+  const lines=scene.lines;
+  pos.textContent=`${lines.length?previewCardIdx+1:0} / ${lines.length}`;
+
+  const first=lines[0];
+  if(first&&(first.background||first.bgm||first.se)){
+    const sc=document.createElement('div'); sc.className='pv-scene';
+    if(first.background){ const t=document.createElement('span'); t.className='pv-tag'; t.textContent='背景：'+first.background; sc.appendChild(t); }
+    if(first.bgm){ const t=document.createElement('span'); t.className='pv-tag'; t.textContent='BGM：'+first.bgm; sc.appendChild(t); }
+    if(first.se){ const t=document.createElement('span'); t.className='pv-tag'; t.textContent='SE：'+first.se; sc.appendChild(t); }
+    body.appendChild(sc);
+  }
+
+  // 演出カード（最初の1枚）の背景・BGM・SEをscene情報として表示
+  const firstStage=lines.find(l=>l.type==='stage'&&(l.background||l.bgm||l.se));
+  if(firstStage){
+    const sc=document.createElement('div'); sc.className='pv-scene';
+    if(firstStage.background){ const t=document.createElement('span'); t.className='pv-tag'; t.textContent='背景：'+firstStage.background; sc.appendChild(t); }
+    if(firstStage.bgm){ const t=document.createElement('span'); t.className='pv-tag'; t.textContent='BGM：'+firstStage.bgm; sc.appendChild(t); }
+    if(firstStage.se){ const t=document.createElement('span'); t.className='pv-tag'; t.textContent='SE：'+firstStage.se; sc.appendChild(t); }
+    body.appendChild(sc);
+  }
+  lines.forEach((line,i)=>{
+    const div=document.createElement('div'); div.className='pv-line';
+    div.style.opacity=i===previewCardIdx?'1':'0.4';
+    if(line.type==='stage'){
+      const sd=document.createElement('div');
+      sd.style.cssText='font-size:10px;color:var(--t-choice-hd);padding:2px 0;';
+      sd.textContent='🎬 '+(line.background?'背景:'+line.background+' ':'')+( line.bgm?'BGM:'+line.bgm+' ':'')+( line.se?'SE:'+line.se:'');
+      div.appendChild(sd);
+    } else {
+      const char=project.characters.find(c=>c.id===line.characterId);
+      if(char){ const cn=document.createElement('div'); cn.className='pv-char'; cn.style.color=char.color; cn.textContent=char.name+(line.expression?'（'+line.expression+'）':''); div.appendChild(cn); }
+      if(line.text){
+        const s=document.createElement('div'); s.className='pv-serif';
+        if(!line.characterId) s.textContent=line.text; // ナレーション：「」なし
+        else if(line.isThought) s.textContent='（'+line.text+'）'; // 思考：（）
+        else s.textContent='「'+line.text+'」'; // 通常：「」
+        div.appendChild(s);
+      }
+      if(line.direction){ const d=document.createElement('div'); d.className='pv-dir'; d.textContent='※ '+line.direction; div.appendChild(d); }
+    }
+    body.appendChild(div);
+  });
+
+  if(scene.choices&&scene.choices.length){
+    const cb=document.createElement('div'); cb.className='pv-choices';
+    const cl=document.createElement('div'); cl.className='pv-choice-label'; cl.textContent='選択肢';
+    cb.appendChild(cl);
+    scene.choices.forEach(ch=>{
+      const ci=document.createElement('div'); ci.className='pv-choice-item';
+      const ts=project.scenes.find(s=>s.id===ch.targetSceneId);
+      ci.textContent='・'+(ch.label||'（未入力）')+' → '+(ts?ts.title:'（未接続）');
+      cb.appendChild(ci);
+    });
+    body.appendChild(cb);
+  }
+}
+
+function previewPrev(){
+  if(!currentSceneId) return;
+  const scene=project.scenes.find(s=>s.id===currentSceneId);
+  if(!scene||!scene.lines.length) return;
+  previewCardIdx=Math.max(0,previewCardIdx-1);
+  currentCardIdx=previewCardIdx;
+  renderPreview(); updateCardFocus();
+}
+function previewNext(){
+  if(!currentSceneId) return;
+  const scene=project.scenes.find(s=>s.id===currentSceneId);
+  if(!scene||!scene.lines.length) return;
+  previewCardIdx=Math.min(scene.lines.length-1,previewCardIdx+1);
+  currentCardIdx=previewCardIdx;
+  renderPreview(); updateCardFocus();
+}
+
+// ============================================================
+// OUTPUT — ★「※」表記、出力項目連動
+// ============================================================
+function getEnabledFields(){
+  return OUTPUT_FIELDS.filter(f=>{
+    const el=document.getElementById('outfield_'+f);
+    return el?el.checked:true;
+  });
+}
+
+function sceneToScript(scene){
+  const fields=getEnabledFields();
+  let out='';
+  if(fields.includes('シーン名')){
+    out+='＝'.repeat(20)+'\n';
+    out+=scene.title+'\n';
+    out+='＝'.repeat(20)+'\n\n';
+  }
+  if(fields.includes('種別')&&scene.category){
+    out+='【種別：'+categoryEmoji(scene.category)+scene.category+'】\n\n';
+  }
+  if(fields.includes('台詞文字数')){
+    const total=scene.lines.filter(l=>l.type!=='stage').reduce((s,l)=>s+(l.text?l.text.length:0),0);
+    out+='【台詞文字数：'+total+'文字】\n\n';
+  }
+  scene.lines.forEach(line=>{
+    if(line.type==='stage'){
+      const parts=[];
+      if(fields.includes('背景')&&line.background) parts.push('背景：'+line.background);
+      if(fields.includes('BGM')&&line.bgm) parts.push('BGM：'+line.bgm);
+      if(fields.includes('SE')&&line.se) parts.push('SE：'+line.se);
+      if(parts.length) out+=parts.join('　')+'\n\n';
+    } else {
+      const char=project.characters.find(c=>c.id===line.characterId);
+      if(fields.includes('キャラクター')&&char) out+=char.name+(line.expression&&fields.includes('表情')?'（'+line.expression+'）':'')+'\n';
+      if(fields.includes('セリフ')&&line.text){
+        if(!line.characterId) out+=line.text+'\n';          // ナレーション：「」なし
+        else if(line.isThought) out+='（'+line.text+'）\n'; // 思考：（）
+        else out+='「'+line.text+'」\n';                    // 通常：「」
+      }
+      if(fields.includes('ト書き')&&line.direction) out+='※ '+line.direction+'\n';
+      out+='\n';
+    }
+  });
+  if(fields.includes('選択肢')&&scene.choices&&scene.choices.length){
+    out+='選択肢：\n';
+    scene.choices.forEach(ch=>{
+      const ts=project.scenes.find(s=>s.id===ch.targetSceneId);
+      out+='　・'+(ch.label||'（未入力）')+' → '+(ts?ts.title:'（未接続）')+'\n';
+      if(ch.conditions&&ch.conditions.filter(c=>c.trim()).length){
+        out+='　　　条件：'+ch.conditions.filter(c=>c.trim()).join('、')+'\n';
+      }
+    });
+    out+='\n';
+  }
+  // 接続先（選択肢なしシーンのみ：自動接続/最終シーン）
+  if(fields.includes('接続先')&&!(scene.choices&&scene.choices.length)){
+    if(scene.isFinal){
+      out+='→ 【最終シーン】\n\n';
+    } else {
+      const nx=project.scenes.find(s=>s.id===scene.nextSceneId);
+      if(nx) out+='→ 次のシーン：'+nx.title+'\n\n';
+    }
+  }
+  return out;
+}
+
+function onRangeChange(){
+  const v=document.getElementById('out-range').value;
+  const cs=document.getElementById('out-char-select');
+  cs.style.display=v==='char'?'block':'none';
+  if(v==='char') buildCharSelect();
+}
+function buildCharSelect(){
+  const sel=document.getElementById('out-char-select');
+  sel.innerHTML='';
+  project.characters.forEach(c=>{ const o=document.createElement('option'); o.value=c.id; o.textContent=c.name; sel.appendChild(o); });
+}
+function generateOutput(){
+  const range=document.getElementById('out-range').value;
+  let result='';
+  if(range==='all') project.scenes.forEach(s=>{ result+=sceneToScript(s)+'\n'; });
+  else if(range==='scene'){
+    if(!currentSceneId){ toast('シーンを選択してください'); return; }
+    const sc=project.scenes.find(s=>s.id===currentSceneId);
+    if(sc) result=sceneToScript(sc);
+  } else if(range==='char'){
+    const cid=document.getElementById('out-char-select').value;
+    const char=project.characters.find(c=>c.id===cid);
+    if(!char){ toast('キャラクターを選択してください'); return; }
+    result+=`【${char.name}のセリフ一覧】\n\n`;
+    project.scenes.forEach(sc=>{
+      const cl=sc.lines.filter(l=>l.characterId===cid&&l.text);
+      if(cl.length){ result+=`▼ ${sc.title}\n`; cl.forEach(l=>{ result+=`「${l.text}」\n`; if(l.direction) result+=`※ ${l.direction}\n`; }); result+='\n'; }
+    });
+  }
+  document.getElementById('out-textarea').value=result||'（出力内容なし）';
+}
+function copyRichOutput(){
+  const scene=currentSceneId?project.scenes.find(s=>s.id===currentSceneId):null;
+  const fields=getEnabledFields();
+  // HTML形式の台本を生成
+  let html='<div style="font-family:sans-serif;font-size:14px;line-height:1.8;">';
+  const range=document.getElementById('out-range').value;
+  const targetScenes = range==='scene'&&scene ? [scene] : project.scenes;
+  targetScenes.forEach(sc=>{
+    if(fields.includes('シーン名')){
+      html+=`<p><strong style="font-size:15px;">＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝<br>${sc.title}<br>＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝</strong></p>`;
+    }
+    if(fields.includes('種別')&&sc.category){
+      html+=`<p style="color:#666;">【種別：${categoryEmoji(sc.category)}${sc.category}】</p>`;
+    }
+    if(fields.includes('台詞文字数')){
+      const total=sc.lines.filter(l=>l.type!=='stage').reduce((s,l)=>s+(l.text?l.text.length:0),0);
+      html+=`<p style="color:#888;">【台詞文字数：${total}文字】</p>`;
+    }
+    sc.lines.forEach(line=>{
+      if(line.type==='stage'){
+        const parts=[];
+        if(fields.includes('背景')&&line.background) parts.push('背景：'+line.background);
+        if(fields.includes('BGM')&&line.bgm) parts.push('BGM：'+line.bgm);
+        if(fields.includes('SE')&&line.se) parts.push('SE：'+line.se);
+        if(parts.length) html+=`<p style="color:#888;font-size:12px;">${parts.join('　')}</p>`;
+      } else {
+        const char=project.characters.find(c=>c.id===line.characterId);
+        if(fields.includes('キャラクター')&&char){
+          const expr=line.expression&&fields.includes('表情')?`（${line.expression}）`:'';
+          html+=`<p><strong style="color:${char.color};">${char.name}${expr}</strong></p>`;
+        }
+        if(fields.includes('セリフ')&&line.text){
+          let serif='';
+          if(!line.characterId) serif=line.text;
+          else if(line.isThought) serif=`（${line.text}）`;
+          else serif=`「${line.text}」`;
+          html+=`<p>${serif}</p>`;
+        }
+        if(fields.includes('ト書き')&&line.direction){
+          html+=`<p style="color:#888;font-size:12px;">※ ${line.direction}</p>`;
+        }
+      }
+    });
+    if(fields.includes('選択肢')&&sc.choices&&sc.choices.length){
+      html+='<p><strong>選択肢：</strong></p>';
+      sc.choices.forEach(ch=>{
+        const ts=project.scenes.find(s=>s.id===ch.targetSceneId);
+        html+=`<p style="margin-left:1em;">・${ch.label||'（未入力）'} → ${ts?ts.title:'（未接続）'}</p>`;
+        if(ch.conditions&&ch.conditions.filter(c=>c.trim()).length){
+          html+=`<p style="margin-left:2em;color:#888;font-size:12px;">条件：${ch.conditions.filter(c=>c.trim()).join('、')}</p>`;
+        }
+      });
+    }
+    if(fields.includes('接続先')&&!(sc.choices&&sc.choices.length)){
+      if(sc.isFinal){
+        html+='<p style="color:#666;">→ 【最終シーン】</p>';
+      } else {
+        const nx=project.scenes.find(s=>s.id===sc.nextSceneId);
+        if(nx) html+=`<p style="color:#666;">→ 次のシーン：${nx.title}</p>`;
+      }
+    }
+    html+='<br>';
+  });
+  html+='</div>';
+  try{
+    const blob=new Blob([html],{type:'text/html'});
+    const textBlob=new Blob([document.getElementById('out-textarea').value],{type:'text/plain'});
+    navigator.clipboard.write([new ClipboardItem({'text/html':blob,'text/plain':textBlob})])
+      .then(()=>toast('書式付きでコピーしました'))
+      .catch(()=>{
+        // fallback: テキストのみ
+        navigator.clipboard.writeText(document.getElementById('out-textarea').value)
+          .then(()=>toast('テキストとしてコピーしました（書式非対応）'));
+      });
+  }catch(e){
+    navigator.clipboard.writeText(document.getElementById('out-textarea').value)
+      .then(()=>toast('テキストとしてコピーしました'));
+  }
+}
+
+function copyOutput(){
+  const ta=document.getElementById('out-textarea');
+  if(!ta.value){ toast('先に台本を生成してください'); return; }
+  navigator.clipboard.writeText(ta.value).then(()=>toast('クリップボードにコピーしました'));
+}
+function downloadOutput(){
+  const ta=document.getElementById('out-textarea');
+  if(!ta.value){ toast('先に台本を生成してください'); return; }
+  const blob=new Blob([ta.value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='台本.txt'; a.click();
+}
+
+// ★ CSV — 出力項目設定と連動
+function generateCSV(){
+  const fields=getEnabledFields();
+  const header=fields.filter(f=>f!=='選択肢').concat(fields.includes('選択肢')?['選択肢']:[]);
+  const rows=[header];
+  project.scenes.forEach(scene=>{
+    const totalChars=scene.lines.filter(l=>l.type!=='stage').reduce((s,l)=>s+(l.text?l.text.length:0),0);
+    scene.lines.forEach(line=>{
+      const char=line.type!=='stage'?project.characters.find(c=>c.id===line.characterId):null;
+      const row=[];
+      header.forEach(f=>{
+        switch(f){
+          case 'シーン名': row.push(scene.title||''); break;
+          case '種別': row.push(line===scene.lines[0]?(scene.category||''):''); break;
+          case '台詞文字数': row.push(line===scene.lines[0]?totalChars:''); break;
+          case 'キャラクター': row.push(char?char.name:''); break;
+          case '表情': row.push(line.expression||''); break;
+          case 'セリフ': row.push(line.text||''); break;
+          case 'ト書き': row.push(line.direction||''); break;
+          case '背景': row.push(line.background||''); break;
+          case 'BGM': row.push(line.bgm||''); break;
+          case 'SE': row.push(line.se||''); break;
+          case '選択肢': row.push(scene.choices?scene.choices.map(c=>c.label).join('|'):''); break;
+          case '接続先': {
+            let v='';
+            if(line===scene.lines[0]){
+              if(scene.choices&&scene.choices.length) v='';
+              else if(scene.isFinal) v='【最終シーン】';
+              else { const nx=project.scenes.find(s=>s.id===scene.nextSceneId); v=nx?nx.title:''; }
+            }
+            row.push(v); break;
+          }
+          default: row.push('');
+        }
+      });
+      rows.push(row);
+    });
+  });
+  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='シナリオデータ.csv'; a.click();
+  toast('CSVを保存しました');
+}
+
+// ★ 出力項目チェックボックス初期化
+function initOutputFields(){
+  const wrap=document.getElementById('csv-fields');
+  wrap.innerHTML='';
+  OUTPUT_FIELDS.forEach(f=>{
+    const row=document.createElement('div'); row.className='csv-item';
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=true; cb.id='outfield_'+f;
+    const lbl=document.createElement('label'); lbl.htmlFor='outfield_'+f; lbl.textContent=f;
+    row.appendChild(cb); row.appendChild(lbl); wrap.appendChild(row);
+  });
+}
+
+// ★ シーン種別の管理UI
+function renderCategoryManager(){
+  const wrap=document.getElementById('category-manager');
+  if(!wrap) return;
+  wrap.innerHTML='';
+  const cats=getCategories();
+  cats.forEach((cat,idx)=>{
+    const row=document.createElement('div'); row.className='cat-mgr-row';
+    // 絵文字ボタン（クリックでピッカー）
+    const em=document.createElement('button'); em.className='cat-mgr-emoji';
+    em.textContent=cat.emoji||'🏷️';
+    em.onclick=(e)=>{ e.stopPropagation(); openEmojiPicker(em,idx); };
+    // 名前入力
+    const nm=document.createElement('input'); nm.className='cat-mgr-name';
+    nm.type='text'; nm.value=cat.name; nm.placeholder='種別名';
+    nm.onchange=()=>{
+      const newName=nm.value.trim();
+      if(!newName){ nm.value=cat.name; return; }
+      if(cats.some((c,i)=>i!==idx&&c.name===newName)){ alert('同じ名前の種別が既にあります'); nm.value=cat.name; return; }
+      snapshot();
+      const oldName=cat.name;
+      cat.name=newName;
+      // 既存シーンの種別名も追従
+      project.scenes.forEach(s=>{ if(s.category===oldName) s.category=newName; });
+      renderTree(); renderCards(); renderPreview();
+    };
+    // 色見本（自動割当）
+    const col=document.createElement('span'); col.className='cat-mgr-color';
+    col.style.background=CATEGORY_PALETTE[idx%CATEGORY_PALETTE.length];
+    col.title='フロー図の色（自動）';
+    // 削除ボタン
+    const del=document.createElement('button'); del.className='cat-mgr-del'; del.textContent='削除';
+    del.onclick=()=>{
+      const usedCount=project.scenes.filter(s=>s.category===cat.name).length;
+      const msg=usedCount>0?`種別「${cat.name}」を削除しますか？\n使用中の${usedCount}シーンは「種別なし」に戻ります。`:`種別「${cat.name}」を削除しますか？`;
+      openConfirm(msg,()=>{
+        snapshot();
+        project.scenes.forEach(s=>{ if(s.category===cat.name) s.category=null; });
+        cats.splice(idx,1);
+        renderCategoryManager(); renderTree(); renderCards(); renderPreview();
+      });
+    };
+    row.appendChild(em); row.appendChild(nm); row.appendChild(col); row.appendChild(del);
+    wrap.appendChild(row);
+  });
+}
+
+function addCategory(){
+  snapshot();
+  const cats=getCategories();
+  let n=1; while(cats.some(c=>c.name==='新種別'+n)) n++;
+  cats.push({name:'新種別'+n, emoji:'🏷️'});
+  renderCategoryManager();
+}
+
+// 簡易絵文字ピッカー
+function openEmojiPicker(anchorEl,catIdx){
+  closeEmojiPicker();
+  const pop=document.createElement('div'); pop.className='emoji-picker-pop'; pop.id='emoji-picker-pop';
+  EMOJI_PICKER_SET.forEach(emo=>{
+    const it=document.createElement('span'); it.className='ep-item'; it.textContent=emo;
+    it.onclick=()=>{
+      snapshot();
+      getCategories()[catIdx].emoji=emo;
+      closeEmojiPicker();
+      renderCategoryManager(); renderTree(); renderCards(); renderPreview();
+    };
+    pop.appendChild(it);
+  });
+  // 自由入力欄
+  const free=document.createElement('input');
+  free.type='text'; free.placeholder='自由入力';
+  free.style.cssText='grid-column:1/-1;font-size:13px;padding:3px 5px;border:1px solid var(--t-border);border-radius:5px;margin-top:4px;';
+  free.onkeydown=(e)=>{
+    if(e.key==='Enter'){
+      const v=free.value.trim();
+      if(v){ snapshot(); getCategories()[catIdx].emoji=v; closeEmojiPicker(); renderCategoryManager(); renderTree(); renderCards(); renderPreview(); }
+    }
+  };
+  pop.appendChild(free);
+  document.body.appendChild(pop);
+  const rect=anchorEl.getBoundingClientRect();
+  pop.style.left=rect.left+'px';
+  pop.style.top=(rect.bottom+4)+'px';
+  // 画面外調整
+  setTimeout(()=>{
+    const pr=pop.getBoundingClientRect();
+    if(pr.right>window.innerWidth) pop.style.left=(window.innerWidth-pr.width-8)+'px';
+    if(pr.bottom>window.innerHeight) pop.style.top=(rect.top-pr.height-4)+'px';
+  },0);
+  setTimeout(()=>document.addEventListener('click',closeEmojiPickerOnOutside),0);
+}
+function closeEmojiPicker(){
+  const p=document.getElementById('emoji-picker-pop');
+  if(p) p.remove();
+  document.removeEventListener('click',closeEmojiPickerOnOutside);
+}
+function closeEmojiPickerOnOutside(e){
+  const p=document.getElementById('emoji-picker-pop');
+  if(p&&!p.contains(e.target)) closeEmojiPicker();
+}
+
+// ============================================================
+// CHARACTER
+// ============================================================
+function renderCharList(){
+  const list=document.getElementById('char-list');
+  list.innerHTML='';
+  if(!project.characters.length){
+    list.innerHTML='<div style="padding:8px 10px;font-size:11px;color:#ccc;">キャラが登録されていません</div>';
+    return;
+  }
+  project.characters.forEach(char=>{
+    const item=document.createElement('div'); item.className='char-item';
+    const dot=document.createElement('div'); dot.className='char-dot'; dot.style.background=char.color;
+    const info=document.createElement('div'); info.style.flex='1'; info.style.overflow='hidden';
+    const nm=document.createElement('div'); nm.className='char-name'; nm.textContent=char.name;
+    const sb=document.createElement('div'); sb.className='char-sub'; sb.textContent=char.expressions.join('・')||'（表情なし）';
+    info.appendChild(nm); info.appendChild(sb);
+    const eb=document.createElement('button'); eb.style.cssText='background:none;border:none;color:#bbb;font-size:12px;cursor:pointer;padding:0 3px;'; eb.textContent='✎';
+    eb.onclick=e=>{ e.stopPropagation(); openCharModal(char.id); };
+    const db=document.createElement('button'); db.style.cssText='background:none;border:none;color:#bbb;font-size:12px;cursor:pointer;padding:0 3px;'; db.textContent='✕';
+    db.onclick=e=>{ e.stopPropagation(); deleteChar(char.id); };
+    item.appendChild(dot); item.appendChild(info); item.appendChild(eb); item.appendChild(db);
+    list.appendChild(item);
+  });
+}
+
+function openCharModal(charId){
+  editingCharId=charId||null; selectedExprs=[];
+  const modal=document.getElementById('char-modal');
+  document.getElementById('char-modal-title').textContent=charId?'キャラクターを編集':'キャラクターを追加';
+  const ni=document.getElementById('char-name-input');
+  const sw=document.getElementById('color-swatches');
+  sw.innerHTML='';
+  COLORS.forEach(c=>{
+    const s=document.createElement('div'); s.className='color-swatch'+(c===selectedColor?' selected':'');
+    s.style.background=c;
+    s.onclick=()=>{ selectedColor=c; sw.querySelectorAll('.color-swatch').forEach(x=>x.classList.remove('selected')); s.classList.add('selected'); };
+    sw.appendChild(s);
+  });
+  if(charId){
+    const char=project.characters.find(c=>c.id===charId);
+    if(char){ ni.value=char.name; selectedColor=char.color; selectedExprs=[...char.expressions];
+      sw.querySelectorAll('.color-swatch').forEach(s=>{ s.classList.toggle('selected',rgbToHex(s.style.background)===char.color||s.style.background===char.color); }); }
+  } else { ni.value=''; selectedExprs=[]; selectedColor=COLORS[0]; }
+  document.getElementById('expr-input').value='';
+  renderExprTags();
+  modal.classList.remove('hidden');
+  ni.focus();
+}
+function rgbToHex(rgb){ const m=rgb.match(/\d+/g); if(!m) return rgb; return '#'+m.slice(0,3).map(x=>parseInt(x).toString(16).padStart(2,'0')).join('').toUpperCase(); }
+function closeCharModal(){ document.getElementById('char-modal').classList.add('hidden'); }
+function onExprKey(e){
+  if(e.key==='Enter'){ e.preventDefault(); const v=e.target.value.trim(); if(v&&!selectedExprs.includes(v)){ selectedExprs.push(v); renderExprTags(); } e.target.value=''; }
+}
+function renderExprTags(){
+  const wrap=document.getElementById('expr-tags'); wrap.innerHTML='';
+  selectedExprs.forEach((ex,i)=>{
+    const tag=document.createElement('span'); tag.className='expr-tag'; tag.textContent=ex;
+    const del=document.createElement('button'); del.textContent='✕'; del.onclick=()=>{ selectedExprs.splice(i,1); renderExprTags(); };
+    tag.appendChild(del); wrap.appendChild(tag);
+  });
+}
+function saveChar(){
+  const name=document.getElementById('char-name-input').value.trim();
+  if(!name){ toast('名前を入力してください'); return; }
+  snapshot();
+  if(editingCharId){ const c=project.characters.find(c=>c.id===editingCharId); if(c){ c.name=name; c.color=selectedColor; c.expressions=[...selectedExprs]; } }
+  else project.characters.push({id:uid(),name,color:selectedColor,expressions:[...selectedExprs]});
+  closeCharModal(); renderAll();
+  toast(editingCharId?'キャラクターを更新しました':'キャラクターを追加しました');
+}
+function deleteChar(charId){
+  const char=project.characters.find(c=>c.id===charId);
+  if(!char) return;
+  openConfirm(`「${char.name}」を削除しますか？`,()=>{
+    snapshot();
+    project.characters=project.characters.filter(c=>c.id!==charId);
+    project.scenes.forEach(s=>s.lines.forEach(l=>{ if(l.characterId===charId) l.characterId=''; }));
+    renderAll(); toast('キャラクターを削除しました');
+  });
+}
+
+// ============================================================
+// SEARCH
+// ============================================================
+function openSearch(){ document.getElementById('search-modal').classList.remove('hidden'); const i=document.getElementById('search-input'); i.value=''; doSearch(''); i.focus(); }
+function closeSearch(){ document.getElementById('search-modal').classList.add('hidden'); }
+function doSearch(q){
+  const res=document.getElementById('search-results'); res.innerHTML='';
+  const lq=q.toLowerCase();
+  const matched=project.scenes.filter(s=>{
+    if(!lq) return true;
+    if(s.title.toLowerCase().includes(lq)) return true;
+    if(s.id.toLowerCase().includes(lq)) return true;
+    // 台詞テキスト検索
+    if(s.lines&&s.lines.some(l=>l.text&&l.text.toLowerCase().includes(lq))) return true;
+    return false;
+  });
+  if(!matched.length){ res.innerHTML='<div style="padding:8px 10px;font-size:12px;color:#aaa;">見つかりませんでした</div>'; return; }
+  matched.slice(0,20).forEach(s=>{
+    const item=document.createElement('div'); item.className='search-result-item';
+    const hitLine=lq?s.lines&&s.lines.find(l=>l.text&&l.text.toLowerCase().includes(lq)):null;
+    item.innerHTML=`<span class="sr-title">${s.title||'無題'}</span><span class="sr-id">${s.id}</span>`
+      +(hitLine?`<div style="font-size:10px;color:var(--t-text-muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">💬 ${hitLine.text.substring(0,40)+(hitLine.text.length>40?'…':'')}</div>`:'');
+    item.onclick=()=>{ selectScene(s.id); closeSearch(); };
+    res.appendChild(item);
+  });
+}
+
+
+// ============================================================
+// FLOW CHART — 別タブで開く
+// ============================================================
+function openFlowChart(){
+  if(!project.scenes||!project.scenes.length){ toast('シーンがありません'); return; }
+  const data = JSON.stringify({scenes: project.scenes});
+  const html = buildFlowChartHTML(data);
+  const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  window.open(url, '_blank');
+  setTimeout(()=>URL.revokeObjectURL(url), 10000);
+}
+
+function buildFlowChartHTML(dataJSON){
+  const s = [
+    '<!DOCTYPE html>',
+    '<html lang="ja">',
+    '<head>',
+    '<meta charset="UTF-8">',
+    '<title>シナリオ フロー図<\/title>',
+    '<style>',
+    '*{box-sizing:border-box;margin:0;padding:0;}',
+    'body{font-family:\'Yu Gothic\',\'Meiryo\',sans-serif;background:#F3F4F6;display:flex;flex-direction:column;height:100vh;overflow:hidden;}',
+    '#flowbar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;border-bottom:1px solid #ddd;flex-shrink:0;}',
+    '.fb-title{font-size:13px;font-weight:600;color:#1E3A5F;}',
+    '.fb-btn{display:flex;align-items:center;gap:3px;padding:4px 12px;border:1px solid #ccc;border-radius:6px;background:#fff;color:#444;font-size:11px;cursor:pointer;}',
+    '.fb-btn:hover{background:#f0f0f0;}',
+    '.fb-btn.primary{background:#E6F1FB;color:#0C447C;border-color:#378ADD;}',
+    '.fb-btn.green{background:#E9F7EF;color:#1A6B3A;border-color:#27AE60;}',
+    '.fb-sep{width:1px;height:20px;background:#ddd;}',
+    '.fb-right{margin-left:auto;display:flex;gap:6px;align-items:center;}',
+    '.fb-hint{font-size:10px;color:#aaa;}',
+    '#canvas-wrap{flex:1;overflow:hidden;position:relative;cursor:grab;}',
+    '#canvas-wrap.grabbing{cursor:grabbing;}',
+    '#fc{display:block;}',
+    '#tooltip{position:fixed;background:#222;color:#fff;padding:5px 10px;border-radius:6px;font-size:11px;pointer-events:none;display:none;z-index:100;max-width:220px;line-height:1.6;}',
+    '#legend{position:absolute;bottom:12px;left:12px;background:#fff;border:1px solid #ddd;border-radius:8px;padding:8px 12px;font-size:10px;color:#555;display:flex;gap:12px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(0,0,0,.08);}',
+    '.leg-item{display:flex;align-items:center;gap:5px;}',
+    '.leg-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0;}',
+    '@media print{#flowbar,#legend{display:none;}#canvas-wrap{height:100vh;}}',
+    '<\/style>',
+    '<\/head>',
+    '<body>',
+    '<div id="flowbar">',
+    '  <span class="fb-title">🔀 シナリオ フロー図<\/span>',
+    '  <div class="fb-sep"><\/div>',
+    '  <button class="fb-btn" onclick="zoomIn()">＋ 拡大<\/button>',
+    '  <button class="fb-btn" onclick="zoomOut()">－ 縮小<\/button>',
+    '  <button class="fb-btn" onclick="resetView()">全体表示<\/button>',
+    '  <div class="fb-right">',
+    '    <span class="fb-hint">ドラッグ：移動　ホイール：ズーム　ホバー：詳細表示<\/span>',
+    '    <button class="fb-btn primary" onclick="exportPNG()">🖼 PNG保存<\/button>',
+    
+    '  <\/div>',
+    '<\/div>',
+    '<div id="canvas-wrap"><canvas id="fc"><\/canvas>',
+    '<div id="legend">',
+    '  <div class="leg-item"><div class="leg-dot" style="background:#ADE8F4;border:1.5px solid #000;border-radius:4px;"><\/div>開始シーン<\/div>',
+    '  <div class="leg-item"><div class="leg-dot" style="background:#fff;border:1.5px solid #000;"><\/div>通常シーン<\/div>',
+    '  <div class="leg-item"><div class="leg-dot" style="background:#FFD166;border:1.5px solid #000;"><\/div>最終シーン<\/div>',
+    '  <div class="leg-item"><div class="leg-dot" style="background:#fff;border:1.5px solid #000;transform:rotate(45deg);width:10px;height:10px;"><\/div>条件付きシーン<\/div>',
+    '  <div class="leg-item"><div class="leg-dot" style="background:#FDECEA;border:1px dashed #E74C3C;"><\/div>ループ（戻り）<\/div>',
+    '<\/div><\/div>',
+    '<div id="tooltip"><\/div>',
+    '<sc'+'ript>',
+    'const DATA='+dataJSON+';',
+    'const scenes=DATA.scenes||[];',
+    'const CATEGORY_COLORS='+JSON.stringify(Object.fromEntries(getCategories().map((c,i)=>[c.name,CATEGORY_PALETTE[i%CATEGORY_PALETTE.length]])))+';',
+    'const NW=160,NH=36,CHOICE_H=22,GAP_Y=80,GAP_X=24;',
+    'function layoutScenes(){',
+    '  const map={};scenes.forEach(s=>{map[s.id]=s;});',
+    '  if(!scenes.length)return[];',
+    '  const UNIT=NW+GAP_X;  // 1サブツリー単位の横幅（ノード幅＋間隔）',
+    '  // --- サブツリーの実横幅(px)を再帰計算 ---',
+    '  const widthCache={};',
+    '  function subWidth(id,seen){',
+    '    if(!id||!map[id])return UNIT;',
+    '    if(seen&&seen.has(id))return UNIT;',
+    '    if(widthCache[id]!==undefined)return widthCache[id];',
+    '    const s=map[id];',
+    '    const nextSeen=new Set(seen||[]);nextSeen.add(id);',
+    '    let w;',
+    '    if(s.choices&&s.choices.length){',
+    '      // 有効な接続先を持つ選択肢の子幅を合計（重複先は1回だけ数える）',
+    '      const counted=new Set();',
+    '      let sum=0;',
+    '      s.choices.forEach(ch=>{',
+    '        if(!ch.targetSceneId||nextSeen.has(ch.targetSceneId)||counted.has(ch.targetSceneId))return;',
+    '        counted.add(ch.targetSceneId);',
+    '        sum+=subWidth(ch.targetSceneId,nextSeen);',
+    '      });',
+    '      w=Math.max(UNIT,sum);',
+    '    } else if(s.nextSceneId&&!nextSeen.has(s.nextSceneId)){',
+    '      w=subWidth(s.nextSceneId,nextSeen);  // 縦鎖は子の幅を引き継ぐ',
+    '    } else {',
+    '      w=UNIT;',
+    '    }',
+    '    widthCache[id]=w;',
+    '    return w;',
+    '  }',
+    '  // --- 配置：サブツリーを[left,left+subWidth]に置き、親を子の中心平均に ---',
+    '  const visited=new Set();',
+    '  const pixPos={};',
+    '  function layout(id,left,row,seen){',
+    '    if(!id||!map[id]||visited.has(id))return null;',
+    '    visited.add(id);',
+    '    const s=map[id];',
+    '    const nextSeen=new Set(seen||[]);nextSeen.add(id);',
+    '    const y=row*(NH+GAP_Y);',
+    '    // 直接の子（選択肢先 or nextSceneId）を集める',
+    '    let childIds=[];',
+    '    if(s.choices&&s.choices.length){',
+    '      const counted=new Set();',
+    '      s.choices.forEach(ch=>{',
+    '        if(!ch.targetSceneId||counted.has(ch.targetSceneId))return;',
+    '        if(visited.has(ch.targetSceneId)||nextSeen.has(ch.targetSceneId))return;',
+    '        counted.add(ch.targetSceneId);',
+    '        childIds.push(ch.targetSceneId);',
+    '      });',
+    '    } else if(s.nextSceneId&&!visited.has(s.nextSceneId)&&!nextSeen.has(s.nextSceneId)){',
+    '      childIds.push(s.nextSceneId);',
+    '    }',
+    '    let cx;',
+    '    if(!childIds.length){',
+    '      // 葉：割当領域の中央に置く',
+    '      cx=left+UNIT/2-NW/2;',
+    '    } else {',
+    '      // 子を順に幅ぶん割り当てて再帰配置',
+    '      let curX=left;',
+    '      const kidCenters=[];',
+    '      childIds.forEach(cid=>{',
+    '        const cw=subWidth(cid,nextSeen);',
+    '        const c=layout(cid,curX,row+1,nextSeen);',
+    '        if(c!==null) kidCenters.push(c);',
+    '        curX+=cw;',
+    '      });',
+    '      // 親は配置できた子の中心の平均（最初と最後の中点）。中心→左上に変換',
+    '      if(kidCenters.length){',
+    '        cx=(Math.min(...kidCenters)+Math.max(...kidCenters))/2-NW/2;',
+    '      } else {',
+    '        cx=left+UNIT/2-NW/2;',
+    '      }',
+    '    }',
+    '    pixPos[id]={x:cx,y};',
+    '    return cx+NW/2;  // 自ノードの中心x（親が利用）',
+    '  }',
+    '  layout(scenes[0].id,0,0,new Set());',
+    '  // 未配置シーンを末尾に縦並びで追加',
+    '  let maxY=Math.max(0,...Object.values(pixPos).map(p=>p.y));',
+    '  scenes.forEach(s=>{',
+    '    if(!pixPos[s.id]){',
+    '      maxY+=(NH+GAP_Y);',
+    '      pixPos[s.id]={x:0,y:maxY};',
+    '    }',
+    '  });',
+    '  // 全体を左端に寄せる（最小xを0に）',
+    '  const minX=Math.min(...Object.values(pixPos).map(p=>p.x));',
+    '  Object.values(pixPos).forEach(p=>p.x-=minX);',
+    '  return scenes.map(s=>({...s,px:pixPos[s.id].x,py:pixPos[s.id].y}));',
+    '}',
+    'const nodes=layoutScenes();',
+    'const nodeMap={};nodes.forEach(n=>nodeMap[n.id]=n);',
+    'let scale=1,offX=0,offY=0,dragging=false,lastMX=0,lastMY=0,hoverId=null;',
+    'const wrap=document.getElementById(\'canvas-wrap\');',
+    'const canvas=document.getElementById(\'fc\');',
+    'const ctx=canvas.getContext(\'2d\');',
+    'function resize(){canvas.width=wrap.clientWidth;canvas.height=wrap.clientHeight;draw();}',
+    'window.addEventListener(\'resize\',resize);',
+    'function draw(){',
+    '  const W=canvas.width,H=canvas.height;',
+    '  ctx.clearRect(0,0,W,H);ctx.fillStyle=\'#F3F4F6\';ctx.fillRect(0,0,W,H);',
+    '  ctx.save();ctx.translate(W/2+offX,60+offY);ctx.scale(scale,scale);',
+    '  // ループカウンター（重ならないよう40px刻みでずらす）',
+    '  let loopIdx=0;',
+    '  nodes.forEach(n=>{',
+    '    if(n.nextSceneId&&nodeMap[n.nextSceneId]){',
+    '      const t=nodeMap[n.nextSceneId];',
+    '      const isLoop=t.py<=n.py;',
+    '      drawEdge(n.px+NW/2,n.py+NH,t.px+NW/2,t.py,null,isLoop?\'#E74C3C\':\'#94A3B8\',isLoop,0);',
+    '    }',
+    '    if(n.choices&&n.choices.length){',
+    '      const CHOICE_COLORS=[\'#2980B9\',\'#27AE60\',\'#8E44AD\',\'#E67E22\',\'#16A085\',\'#C0392B\'];',
+    '      // 同一接続先への矢印をラベル幅ベースでずらす',
+    '      const xOffMap=computeChoiceXOffsets(ctx,n.choices);',
+    '      n.choices.forEach((ch,ci)=>{',
+    '        const t=nodeMap[ch.targetSceneId];',
+    '        if(t){',
+    '          const isLoop=t.py<=n.py;',
+    '          const col=isLoop?\'#E74C3C\':(CHOICE_COLORS[ci%CHOICE_COLORS.length]);',
+    '          const xOff=xOffMap[ci]||0;',
+    '          drawEdge(n.px+NW/2+xOff,n.py+NH,t.px+NW/2+xOff,t.py,ch.label||\'\',col,isLoop,isLoop?loopIdx++:0);',
+    '        }',
+    '      });',
+    '    }',
+    '  });',
+    '  nodes.forEach(n=>drawNode(n,n.id===hoverId));',
+    '  ctx.restore();',
+    '}',
+    'function drawNode(n,hov){',
+    '  const isStart=nodes[0]&&nodes[0].id===n.id;',
+    '  const isFinal=!!n.isFinal;',
+    '  // ひし形判定：この場へ条件付き選択肢でリンクされているか',
+    '  const hasCond=nodes.some(src=>src.choices&&src.choices.some(ch=>ch.targetSceneId===n.id&&ch.conditions&&ch.conditions.filter(c=>c.trim()).length>0));',
+    '  const catColor=(n.category&&CATEGORY_COLORS[n.category])?CATEGORY_COLORS[n.category]:null;',
+    '  const fillColor=isStart?\'#ADE8F4\':isFinal?\'#FFD166\':(catColor||\'#FFFFFF\');',
+    '  const strokeColor=\'#000000\';',
+    '  ctx.strokeStyle=strokeColor;ctx.lineWidth=hov?2:1;',
+    '  if(hasCond&&!isStart&&!isFinal){',
+    '    // ひし形',
+    '    const cx=n.px+NW/2,cy=n.py+NH/2;',
+    '    const hw=NW/2,hh=NH/2+6;',
+    '    ctx.beginPath();ctx.moveTo(cx,cy-hh);ctx.lineTo(cx+hw,cy);ctx.lineTo(cx,cy+hh);ctx.lineTo(cx-hw,cy);ctx.closePath();',
+    '    ctx.fillStyle=hov?"#F0F0F0":fillColor;ctx.fill();ctx.stroke();',
+    '  } else if(isStart){',
+    '    // 角丸四角',
+    '    ctx.beginPath();ctx.roundRect(n.px,n.py,NW,NH,10);',
+    '    ctx.fillStyle=hov?"#7DCFEA":fillColor;ctx.fill();ctx.stroke();',
+    '  } else {',
+    '    // 四角',
+    '    ctx.beginPath();ctx.rect(n.px,n.py,NW,NH);',
+    '    ctx.fillStyle=hov?"#F0F0F0":fillColor;ctx.fill();ctx.stroke();',
+    '  }',
+    '  ctx.fillStyle=\'#000\';ctx.font=(hov?\'600 \':\'\')+\'11px sans-serif\';',
+    '  ctx.textAlign=\'center\';ctx.textBaseline=\'middle\';',
+    '  let title=n.title||\'無題\';',
+    '  const maxW=NW-12;',
+    '  if(ctx.measureText(title).width>maxW){while(ctx.measureText(title+\'…\').width>maxW&&title.length>1)title=title.slice(0,-1);title+=\'…\';}',
+    '  ctx.fillText(title,n.px+NW/2,n.py+NH/2);',
+    '}',
+    'function drawChoiceBox(x,y,w,h,label){',
+    '  ctx.beginPath();ctx.roundRect(x,y,w,h,4);ctx.fillStyle=\'#FAEEDA\';ctx.fill();',
+    '  ctx.strokeStyle=\'#BA7517\';ctx.lineWidth=0.8;ctx.stroke();',
+    '  ctx.fillStyle=\'#633806\';ctx.font=\'9px sans-serif\';ctx.textAlign=\'center\';ctx.textBaseline=\'middle\';',
+    '  ctx.fillText(label,x+w/2,y+h/2);',
+    '}',
+    '// 同一接続先グループごとに、ラベル実測幅ベースで各選択肢のxOffを算出',
+    '// 戻り値：choices配列のindex → xOff(px) のマップ',
+    'function computeChoiceXOffsets(measureCtx,choices){',
+    '  measureCtx.font=\'bold 11px sans-serif\';',
+    '  const GAP=10;',
+    '  // ラベル実測幅（drawEdgeの描画幅と同じ計算）',
+    '  const labelW=ch=>{',
+    '    const lb=(ch.label||\'\').trim();',
+    '    if(!lb) return 16;',
+    '    return Math.min(measureCtx.measureText(lb).width+12,140);',
+    '  };',
+    '  // 接続先ごとにグループ化（index保持）',
+    '  const groups={};',
+    '  choices.forEach((ch,ci)=>{',
+    '    if(!ch.targetSceneId) return;',
+    '    (groups[ch.targetSceneId]=groups[ch.targetSceneId]||[]).push(ci);',
+    '  });',
+    '  const offMap={};',
+    '  Object.keys(groups).forEach(tid=>{',
+    '    const idxs=groups[tid];',
+    '    if(idxs.length<=1){ offMap[idxs[0]]=0; return; }',
+    '    const ws=idxs.map(ci=>labelW(choices[ci]));',
+    '    const total=ws.reduce((a,b)=>a+b,0)+GAP*(idxs.length-1);',
+    '    let cur=-total/2;',
+    '    idxs.forEach((ci,k)=>{',
+    '      offMap[ci]=cur+ws[k]/2;',
+    '      cur+=ws[k]+GAP;',
+    '    });',
+    '  });',
+    '  return offMap;',
+    '}',
+    '// 全ノードを走査し、選択肢矢印の最大xOff絶対値を返す（PNG余白計算用）',
+    'function maxChoiceXOffset(measureCtx,allNodes){',
+    '  let mx=0;',
+    '  allNodes.forEach(n=>{',
+    '    if(!n.choices||!n.choices.length) return;',
+    '    const om=computeChoiceXOffsets(measureCtx,n.choices);',
+    '    Object.values(om).forEach(v=>{ if(Math.abs(v)>mx) mx=Math.abs(v); });',
+    '  });',
+    '  return mx;',
+    '}',
+    'function drawEdge(x1,y1,x2,y2,label,color,isLoop,loopIdx){',
+    '  color=color||\'#94A3B8\';',
+    '  loopIdx=loopIdx||0;',
+    '  ctx.strokeStyle=color;ctx.lineWidth=isLoop?1:0.8;',
+    '  if(isLoop){',
+    '    const pad=20+loopIdx*14;',
+    '    const padIn=20;',
+    '    // 出発・到着の中点が図の左半分なら左へ、右半分なら右へ迂回',
+    '    const allX2=nodes.map(n=>n.px+NW/2);',
+    '    const centerX=(Math.min(...allX2)+Math.max(...allX2))/2;',
+    '    const goLeft=((x1+x2)/2)<centerX;',
+    '    const allLeft=nodes.map(n=>n.px);',
+    '    const allRight=nodes.map(n=>n.px+NW);',
+    '    const rx=goLeft?(Math.min(...allLeft)-60-loopIdx*40):(Math.max(...allRight)+60+loopIdx*40);',
+    '    ctx.beginPath();',
+    '    ctx.moveTo(x1,y1);',
+    '    ctx.lineTo(x1,y1+pad);',
+    '    ctx.lineTo(rx,y1+pad);',
+    '    ctx.lineTo(rx,y2-padIn);',
+    '    ctx.lineTo(x2,y2-padIn);',
+    '    ctx.lineTo(x2,y2);',
+    '    ctx.setLineDash([5,3]);ctx.stroke();ctx.setLineDash([]);',
+    '  } else {',
+    '    const dx=Math.abs(x2-x1);',
+    '    if(dx<NW*0.5){',
+    '      // ほぼ真下：従来どおり中間で軽く折れる（一本道は不変）',
+    '      const my=(y1+y2)/2;',
+    '      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1,my);ctx.lineTo(x2,my);ctx.lineTo(x2,y2);',
+    '    } else {',
+    '      // 斜め：真下に降り、到着直前で横移動して合流（他シーンを横断しない）',
+    '      // 出発xで横移動高さを軽くずらし、同一到着先への複数線の重なりを避ける',
+    '      const jitter=(Math.abs(Math.round(x1))%5)*4;',
+    '      const my=y2-22-jitter;',
+    '      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1,my);ctx.lineTo(x2,my);ctx.lineTo(x2,y2);',
+    '    }',
+    '    ctx.setLineDash(label?[4,3]:[]);ctx.stroke();ctx.setLineDash([]);',
+    '  }',
+    '  const arrLen=6;',
+    '  ctx.beginPath();ctx.moveTo(x2-arrLen*0.4,y2-arrLen);ctx.lineTo(x2,y2);ctx.lineTo(x2+arrLen*0.4,y2-arrLen);',
+    '  ctx.strokeStyle=color;ctx.lineWidth=0.8;ctx.stroke();',
+    '  if(label&&label.trim()){',
+    '    let lx,ly;',
+    '    if(isLoop){',
+    '      // ループ：迂回縦線の中間（左右どちらに出たかに合わせる）',
+    '      const pad=20+loopIdx*14;',
+    '      const padIn=20;',
+    '      const allX2=nodes.map(n=>n.px+NW/2);',
+    '      const centerX=(Math.min(...allX2)+Math.max(...allX2))/2;',
+    '      const goLeft=((x1+x2)/2)<centerX;',
+    '      const allLeft=nodes.map(n=>n.px);',
+    '      const allRight=nodes.map(n=>n.px+NW);',
+    '      const rx=goLeft?(Math.min(...allLeft)-60-loopIdx*40):(Math.max(...allRight)+60+loopIdx*40);',
+    '      lx=rx;ly=(y1+pad+y2-padIn)/2;',
+    '    } else {',
+    '      // 通常：曲がり角とシーン直上の中間',
+    '      const my2=(y1+y2)/2;',
+    '      lx=x2;ly=(my2+y2)/2;',
+    '    }',
+    '    ctx.font=\'bold 11px sans-serif\';',
+    '    const tw=Math.min(ctx.measureText(label).width+12,140);',
+    '    ctx.fillStyle=\'#fff\';ctx.beginPath();ctx.roundRect(lx-tw/2,ly-10,tw,20,10);ctx.fill();',
+    '    ctx.strokeStyle=color;ctx.lineWidth=1;ctx.stroke();',
+    '    ctx.fillStyle=color;ctx.textAlign=\'center\';ctx.textBaseline=\'middle\';',
+    '    let lb=label;if(ctx.measureText(lb).width>tw-8){while(ctx.measureText(lb+\'…\').width>tw-8&&lb.length>1)lb=lb.slice(0,-1);lb+=\'…\';}',
+    '    ctx.fillText(lb,lx,ly);',
+    '  }',
+    '}',
+    'function toCanvas(mx,my){const W=canvas.width,H=canvas.height;return{x:(mx-W/2-offX)/scale,y:(my-60-offY)/scale};}',
+    'function hitTest(mx,my){const {x,y}=toCanvas(mx,my);for(const n of nodes){if(x>=n.px&&x<=n.px+NW&&y>=n.py&&y<=n.py+NH)return n;}return null;}',
+    'const tooltip=document.getElementById(\'tooltip\');',
+    'canvas.addEventListener(\'mousemove\',e=>{',
+    '  if(dragging){offX+=e.clientX-lastMX;offY+=e.clientY-lastMY;lastMX=e.clientX;lastMY=e.clientY;draw();return;}',
+    '  const n=hitTest(e.clientX,e.clientY);const newId=n?n.id:null;',
+    '  if(newId!==hoverId){hoverId=newId;draw();}',
+    '  if(n){tooltip.style.display=\'block\';tooltip.style.left=(e.clientX+14)+\'px\';tooltip.style.top=(e.clientY-10)+\'px\';',
+    '    tooltip.innerHTML=\'<b>\'+n.title+\'<\/b><br>行数：\'+(n.lines?n.lines.length:0)+(n.choices&&n.choices.length?\'<br>選択肢：\'+n.choices.length+\'件\':\'\');',
+    '  }else{tooltip.style.display=\'none\';}',
+    '});',
+    'canvas.addEventListener(\'mousedown\',e=>{dragging=true;lastMX=e.clientX;lastMY=e.clientY;wrap.classList.add(\'grabbing\');});',
+    'canvas.addEventListener(\'mouseup\',()=>{dragging=false;wrap.classList.remove(\'grabbing\');});',
+    'canvas.addEventListener(\'mouseleave\',()=>{dragging=false;wrap.classList.remove(\'grabbing\');tooltip.style.display=\'none\';});',
+    'canvas.addEventListener(\'wheel\',e=>{e.preventDefault();scale=Math.max(0.15,Math.min(5,scale*(e.deltaY<0?1.12:0.9)));draw();},{passive:false});',
+    'function zoomIn(){scale=Math.min(5,scale*1.2);draw();}',
+    'function zoomOut(){scale=Math.max(0.15,scale/1.2);draw();}',
+    'function resetView(){',
+    '  if(!nodes.length){scale=1;offX=0;offY=0;draw();return;}',
+    '  const allX=nodes.map(n=>n.px),allY=nodes.map(n=>n.py);',
+    '  const minX=Math.min(...allX),maxX=Math.max(...allX)+NW,minY=Math.min(...allY),maxY=Math.max(...allY)+NH;',
+    '  const W=canvas.width,H=canvas.height-60;',
+    '  scale=Math.min(W/(maxX-minX+80),H/(maxY-minY+80),2);',
+    '  offX=-(minX+(maxX-minX)/2)*scale;offY=-(minY+(maxY-minY)/2)*scale;',
+    '  draw();',
+    '}',
+    'function exportPNG(){',
+    '  if(!nodes.length) return;',
+    '  // 全ノードが収まるサイズでCanvas生成',
+    '  const pad=60;',
+    '  const allX=nodes.map(n=>n.px); const allY=nodes.map(n=>n.py);',
+    '  // ループ線の迂回幅も考慮したmaxX',
+    '  const loopCount=nodes.filter(n=>n.choices&&n.choices.some(ch=>nodeMap[ch.targetSceneId]&&nodeMap[ch.targetSceneId].py<=n.py)).length;',
+    '  const loopExtra=loopCount>0?(60+loopCount*40+pad):0;',
+    '  // 選択肢矢印の横ずれ最大幅も左右余白に加算',
+    '  const tcMeasure=document.createElement(\'canvas\').getContext(\'2d\');',
+    '  const choiceExtra=Math.ceil(maxChoiceXOffset(tcMeasure,nodes))+20;',
+    '  const minX=Math.min(...allX)-pad-choiceExtra-loopExtra; const minY=Math.min(...allY)-pad;',
+    '  // 下方向ループ横線の最大張り出し（20+loopIdx*14）を下端余白に加味',
+    '  const loopDownExtra=loopCount>0?(20+(loopCount-1)*14):0;',
+    '  const maxX=Math.max(...allX)+NW+pad+loopExtra+choiceExtra; const maxY=Math.max(...allY)+NH+pad+loopDownExtra;',
+    '  const W=maxX-minX; const H=maxY-minY;',
+    '  const tmp=document.createElement(\'canvas\'); tmp.width=W; tmp.height=H;',
+    '  const tc=tmp.getContext(\'2d\');',
+    '  tc.fillStyle=\'#F3F4F6\'; tc.fillRect(0,0,W,H);',
+    '  // 全ノードが収まるよう変換',
+    '  tc.save(); tc.translate(-minX,-minY);',
+    '  // エッジを再描画',
+    '  let loopIdx2=0;',
+    '  nodes.forEach(n=>{',
+    '    if(n.nextSceneId&&nodeMap[n.nextSceneId]){',
+    '      const t=nodeMap[n.nextSceneId]; const isLoop=t.py<=n.py;',
+    '      drawEdgeOnCtx(tc,n.px+NW/2,n.py+NH,t.px+NW/2,t.py,null,isLoop?\'#E74C3C\':\'#94A3B8\',isLoop,nodes,0);',
+    '    }',
+    '    if(n.choices&&n.choices.length){',
+    '      const CC=[\'#2980B9\',\'#27AE60\',\'#8E44AD\',\'#E67E22\',\'#16A085\',\'#C0392B\'];',
+    '      const xOffMap=computeChoiceXOffsets(tc,n.choices);',
+    '      n.choices.forEach((ch,ci)=>{ const t=nodeMap[ch.targetSceneId]; if(t){const isLoop=t.py<=n.py;const col=isLoop?\'#E74C3C\':(CC[ci%CC.length]);const xo=xOffMap[ci]||0;drawEdgeOnCtx(tc,n.px+NW/2+xo,n.py+NH,t.px+NW/2+xo,t.py,ch.label||\'\',col,isLoop,nodes,isLoop?loopIdx2++:0);} });',
+    '    }',
+    '  });',
+    '  nodes.forEach(n=>{drawNodeOnCtx(tc,n,false,nodes);});',
+    '  tc.restore();',
+    '  const a=document.createElement(\'a\'); a.href=tmp.toDataURL(\'image/png\'); a.download=\'シナリオフロー図.png\'; a.click();',
+    '}',
+    'function drawNodeOnCtx(tc,n,hov,allNodes){',
+    '  const isStart=allNodes&&allNodes[0]&&allNodes[0].id===n.id;',
+    '  const isFinal=!!n.isFinal;',
+    '  const hasCond=allNodes&&allNodes.some(s=>s.choices&&s.choices.some(ch=>ch.targetSceneId===n.id&&ch.conditions&&ch.conditions.filter(c=>c.trim()).length>0));',
+    '  const catColor=(n.category&&CATEGORY_COLORS[n.category])?CATEGORY_COLORS[n.category]:null;',
+    '  const fillColor=isStart?\'#ADE8F4\':isFinal?\'#FFD166\':(catColor||\'#FFFFFF\');',
+    '  tc.strokeStyle=\'#000\';tc.lineWidth=1;',
+    '  if(hasCond&&!isStart&&!isFinal){',
+    '    const cx=n.px+NW/2,cy=n.py+NH/2,hw=NW/2,hh=NH/2+6;',
+    '    tc.beginPath();tc.moveTo(cx,cy-hh);tc.lineTo(cx+hw,cy);tc.lineTo(cx,cy+hh);tc.lineTo(cx-hw,cy);tc.closePath();',
+    '    tc.fillStyle=fillColor;tc.fill();tc.stroke();',
+    '  } else if(isStart){',
+    '    tc.beginPath();tc.roundRect(n.px,n.py,NW,NH,10);tc.fillStyle=fillColor;tc.fill();tc.stroke();',
+    '  } else {',
+    '    tc.beginPath();tc.rect(n.px,n.py,NW,NH);tc.fillStyle=fillColor;tc.fill();tc.stroke();',
+    '  }',
+    '  tc.fillStyle=n.isEnd?\'#0F6E56\':\'#0C447C\';tc.font=\'11px sans-serif\';',
+    '  tc.textAlign=\'center\';tc.textBaseline=\'middle\';',
+    '  let title=n.title||\'無題\';',
+    '  const maxW=NW-12;',
+    '  if(tc.measureText(title).width>maxW){while(tc.measureText(title+\'…\').width>maxW&&title.length>1)title=title.slice(0,-1);title+=\'…\';}',
+    '  tc.fillText(title,n.px+NW/2,n.py+NH/2);',
+    '}',
+    'function drawChoiceBoxOnCtx(tc,x,y,w,h,label){',
+    '  tc.beginPath();tc.roundRect(x,y,w,h,4);tc.fillStyle=\'#FAEEDA\';tc.fill();',
+    '  tc.strokeStyle=\'#BA7517\';tc.lineWidth=0.8;tc.stroke();',
+    '  tc.fillStyle=\'#633806\';tc.font=\'9px sans-serif\';tc.textAlign=\'center\';tc.textBaseline=\'middle\';',
+    '  tc.fillText(label,x+w/2,y+h/2);',
+    '}',
+    'function drawEdgeOnCtx(tc,x1,y1,x2,y2,label,color,isLoop,nodes,loopIdx){',
+    '  color=color||\'#94A3B8\';',
+    '  loopIdx=loopIdx||0;',
+    '  tc.strokeStyle=color;tc.lineWidth=isLoop?1:0.8;',
+    '  if(isLoop){',
+    '    const pad2=20+loopIdx*14;',
+    '    const padIn=20;',
+    '    const allX2=nodes.map(n=>n.px+NW/2);',
+    '    const centerX=(Math.min(...allX2)+Math.max(...allX2))/2;',
+    '    const goLeft=((x1+x2)/2)<centerX;',
+    '    const allLeft=nodes.map(n=>n.px);',
+    '    const allRight=nodes.map(n=>n.px+NW);',
+    '    const rx2=goLeft?(Math.min(...allLeft)-60-loopIdx*40):(Math.max(...allRight)+60+loopIdx*40);',
+    '    tc.beginPath();tc.moveTo(x1,y1);tc.lineTo(x1,y1+pad2);tc.lineTo(rx2,y1+pad2);tc.lineTo(rx2,y2-padIn);tc.lineTo(x2,y2-padIn);tc.lineTo(x2,y2);',
+    '    tc.setLineDash([5,3]);tc.stroke();tc.setLineDash([]);',
+    '  } else {',
+    '    const dx=Math.abs(x2-x1);',
+    '    if(dx<NW*0.5){',
+    '      const my=(y1+y2)/2;',
+    '      tc.beginPath();tc.moveTo(x1,y1);tc.lineTo(x1,my);tc.lineTo(x2,my);tc.lineTo(x2,y2);',
+    '    } else {',
+    '      const jitter=(Math.abs(Math.round(x1))%5)*4;',
+    '      const my=y2-22-jitter;',
+    '      tc.beginPath();tc.moveTo(x1,y1);tc.lineTo(x1,my);tc.lineTo(x2,my);tc.lineTo(x2,y2);',
+    '    }',
+    '    tc.setLineDash(label?[4,3]:[]);tc.stroke();tc.setLineDash([]);',
+    '  }',
+    '  const arrLen=6;',
+    '  tc.beginPath();tc.moveTo(x2-arrLen*0.4,y2-arrLen);tc.lineTo(x2,y2);tc.lineTo(x2+arrLen*0.4,y2-arrLen);',
+    '  tc.strokeStyle=color;tc.lineWidth=0.8;tc.stroke();',
+    '  if(label&&label.trim()){',
+    '    let lx,ly;',
+    '    if(isLoop){',
+    '      const pad=20+loopIdx*14;',
+    '      const padIn=20;',
+    '      const allX2=nodes.map(n=>n.px+NW/2);',
+    '      const centerX=(Math.min(...allX2)+Math.max(...allX2))/2;',
+    '      const goLeft=((x1+x2)/2)<centerX;',
+    '      const allLeft=nodes.map(n=>n.px);',
+    '      const allRight=nodes.map(n=>n.px+NW);',
+    '      const rx2=goLeft?(Math.min(...allLeft)-60-loopIdx*40):(Math.max(...allRight)+60+loopIdx*40);',
+    '      lx=rx2;ly=(y1+pad+y2-padIn)/2;',
+    '    } else {',
+    '      const my2=(y1+y2)/2;',
+    '      lx=x2;ly=(my2+y2)/2;',
+    '    }',
+    '    tc.font=\'bold 11px sans-serif\';',
+    '    const tw=Math.min(tc.measureText(label).width+12,140);',
+    '    tc.fillStyle=\'#fff\';tc.beginPath();tc.roundRect(lx-tw/2,ly-10,tw,20,10);tc.fill();',
+    '    tc.strokeStyle=color;tc.lineWidth=1;tc.stroke();',
+    '    tc.fillStyle=color;tc.textAlign=\'center\';tc.textBaseline=\'middle\';',
+    '    let lb=label;if(tc.measureText(lb).width>tw-8){while(tc.measureText(lb+\'…\').width>tw-8&&lb.length>1)lb=lb.slice(0,-1);lb+=\'…\';}',
+    '    tc.fillText(lb,lx,ly);',
+    '  }',
+    '}',
+    
+    'resize();setTimeout(resetView,120);',
+    '<\/sc'+'ript>',
+    '<\/body><\/html>'
+  ];
+  return s.join('\n');
+}
+
+// ============================================================
+// SAVE / LOAD
+// ============================================================
+function saveJSON(){
+  const data=JSON.stringify({...project},null,2);
+  const blob=new Blob([data],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='シナリオ.json'; a.click();
+  lastSaveTime=new Date(); updateFooter(); toast('保存しました');
+}
+function openJSON(){ document.getElementById('file-input').click(); }
+function loadJSON(e){
+  const file=e.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    try{
+      const data=JSON.parse(ev.target.result);
+      snapshot();
+      project=data;
+      currentSceneId=project.scenes&&project.scenes.length?project.scenes[0].id:null;
+      renderAll(); toast('ファイルを読み込みました');
+    } catch(err){ toast('読み込みエラー：JSONが正しくありません'); }
+  };
+  reader.readAsText(file);
+  e.target.value='';
+}
+setInterval(()=>{ try{ sessionStorage.setItem('scenario_backup',JSON.stringify({project})); }catch(e){} },5*60*1000);
+
+// ============================================================
+// 条件タブ
+// ============================================================
+function renderCondTab(){
+  const wrap=document.getElementById('cond-wrap');
+  if(!wrap) return;
+  wrap.innerHTML='';
+  // 全選択肢から条件を収集
+  const condMap={}; // condText -> [{sceneId, sceneTitle, choiceLabel}]
+  project.scenes.forEach(scene=>{
+    if(!scene.choices) return;
+    scene.choices.forEach(ch=>{
+      if(!ch.conditions) return;
+      ch.conditions.forEach(cond=>{
+        if(!cond.trim()) return;
+        const key=cond.trim();
+        if(!condMap[key]) condMap[key]=[];
+        condMap[key].push({sceneId:scene.id, sceneTitle:scene.title||'無題', choiceLabel:ch.label||'（未入力）'});
+      });
+    });
+  });
+  const keys=Object.keys(condMap).sort();
+  if(!keys.length){
+    const emp=document.createElement('div'); emp.className='cond-empty';
+    emp.textContent='条件がまだありません\n選択肢に条件を追加すると\nここに一覧が表示されます';
+    emp.style.whiteSpace='pre';
+    wrap.appendChild(emp);
+    return;
+  }
+  keys.forEach(key=>{
+    const entry=document.createElement('div'); entry.className='cond-entry';
+    const nameRow=document.createElement('div'); nameRow.className='cond-entry-name';
+    const nameSpan=document.createElement('span'); nameSpan.textContent=key;
+    const countSpan=document.createElement('span'); countSpan.className='cond-entry-count';
+    countSpan.textContent=condMap[key].length+'箇所';
+    nameRow.appendChild(nameSpan); nameRow.appendChild(countSpan);
+    entry.appendChild(nameRow);
+    condMap[key].forEach(usage=>{
+      const uitem=document.createElement('div'); uitem.className='cond-usage-item';
+      uitem.innerHTML='<span style="color:#bbb;font-size:10px;">└</span><span style="flex:1;">'+usage.sceneTitle+'</span><span class="cond-usage-scene">'+usage.choiceLabel+'</span>';
+      uitem.onclick=()=>{ selectScene(usage.sceneId); setLTab('tree'); };
+      entry.appendChild(uitem);
+    });
+    wrap.appendChild(entry);
+  });
+}
+
+// ============================================================
+// PANEL / TAB
+// ============================================================
+function toggleLeft(){
+  const p=document.getElementById('left-panel');
+  const hidden=p.classList.toggle('hidden');
+  const b=document.getElementById('btn-left-tog');
+  b.className='tb-btn '+(hidden?'tog-off':'tog-on');
+  document.getElementById('lbl-left').textContent=hidden?'物語窓 OFF':'物語窓 ON';
+}
+function toggleRight(){
+  const p=document.getElementById('right-panel');
+  const hidden=p.classList.toggle('hidden');
+  const b=document.getElementById('btn-right-tog');
+  b.className='tb-btn '+(hidden?'tog-off':'tog-on');
+  document.getElementById('lbl-right').textContent=hidden?'出力窓 OFF':'出力窓 ON';
+}
+function setLTab(tab){
+  ['tree','char','cond'].forEach(t=>{
+    document.getElementById('ltab-'+t).classList.toggle('active',t===tab);
+    document.getElementById('lpane-'+t).classList.toggle('hidden',t!==tab);
+  });
+  if(tab==='cond') renderCondTab();
+}
+function setRTab(tab){
+  ['preview','output','settings'].forEach(t=>{
+    document.getElementById('rtab-'+t).classList.toggle('active',t===tab);
+    document.getElementById('rpane-'+t).classList.toggle('active',t===tab);
+  });
+}
+
+// ============================================================
+// FOOTER
+// ============================================================
+function updateFooter(){
+  const scene=project.scenes.find(s=>s.id===currentSceneId);
+  document.getElementById('nf-scene').textContent='シーン：'+(scene?scene.title:'—');
+  document.getElementById('nf-pos').textContent='行：'+(scene?`${currentCardIdx+1}/${scene.lines.length}`:'—');
+  document.getElementById('nf-time').textContent=lastSaveTime?'最終保存：'+lastSaveTime.toLocaleTimeString():'未保存';
+}
+
+// ============================================================
+// CONFIRM / TOAST / RESET
+// ============================================================
+function openConfirm(msg,cb){ confirmCallback=cb; document.getElementById('confirm-msg').textContent=msg; const m=document.getElementById('confirm-modal'); m.classList.remove('hidden'); }
+function closeConfirm(){ document.getElementById('confirm-modal').classList.add('hidden'); confirmCallback=null; }
+function confirmOK(){ if(confirmCallback) confirmCallback(); closeConfirm(); }
+function toast(msg,dur=1800){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),dur); }
+function resetAll(){ openConfirm('全データをリセットします。\nこの操作は元に戻せません。',()=>{ project={characters:[],scenes:[],settings:{}}; currentSceneId=null; sceneCounter=0; undoStack=[]; redoStack=[]; renderAll(); updateUndoButtons(); toast('リセットしました'); }); }
+
+// ============================================================
+// KEYBOARD
+// ============================================================
+document.addEventListener('keydown',e=>{
+  const tag=document.activeElement.tagName.toLowerCase();
+  const inInput=['input','textarea','select'].includes(tag);
+  // 確認ダイアログ表示中：Enter=実行 / Esc=キャンセル（他キーは無効）
+  const confirmModal=document.getElementById('confirm-modal');
+  if(confirmModal && !confirmModal.classList.contains('hidden')){
+    if(e.key==='Enter'){ e.preventDefault(); confirmOK(); return; }
+    if(e.key==='Escape'){ e.preventDefault(); closeConfirm(); return; }
+    e.preventDefault();
+    return;
+  }
+  // Shift+Enter：どこにいても新カード追加
+  if(e.shiftKey&&e.key==='Enter'){
+    e.preventDefault();
+    if(!currentSceneId) return;
+    const scene=project.scenes.find(s=>s.id===currentSceneId);
+    if(scene){ snapshot(); addLine(scene); }
+    return;
+  }
+  if(e.ctrlKey&&e.key==='s'){ e.preventDefault(); saveJSON(); return; }
+  if(e.ctrlKey&&!e.shiftKey&&e.key==='z'){ e.preventDefault(); undo(); return; }
+  if(e.ctrlKey&&(e.key==='y'||e.key==='Z')){ e.preventDefault(); redo(); return; }
+  if(e.ctrlKey&&e.shiftKey&&e.key==='F'){ e.preventDefault(); openSearch(); return; }
+  if(e.key==='Escape'){
+    if(selectedSceneIds.size>0){ clearMultiSelect(); return; }
+    closeSearch(); closeCharModal(); closeConfirm(); closeCtx(); return;
+  }
+  if(e.key==='Delete'&&!inInput){
+    if(selectedSceneIds.size>0){
+      e.preventDefault(); deleteMultiSelected(); return;
+    }
+    if(currentSceneId){
+      e.preventDefault(); deleteCurrentScene(); return;
+    }
+  }
+  if(e.altKey&&e.key==='Enter'){
+    e.preventDefault();
+    // 現在シーンがあれば接続して追加、なければ独立追加
+    if(currentSceneId){
+      const scene=project.scenes.find(s=>s.id===currentSceneId);
+      if(scene){ addNextScene(scene); }
+    } else {
+      addNewScene();
+    }
+    return;
+  }
+  if(e.ctrlKey&&e.key==='Enter'){ e.preventDefault(); addChoiceBlock(); return; }
+});
+
+// ============================================================
+// INIT
+// ============================================================
+// ============================================================
+// THEME
+// ============================================================
+function applySerifSettings(){
+  const fontSize=parseInt(document.getElementById('set-font-size').value)||16;
+  const wrapChars=parseInt(document.getElementById('set-wrap-chars').value)||15;
+  const width=fontSize*wrapChars;
+  // 全テキストエリアに適用
+  document.querySelectorAll('.field-textarea').forEach(ta=>{
+    ta.style.fontSize=fontSize+'px';
+    ta.style.maxWidth=width+'px';
+    ta.style.width='100%';
+    autoResize(ta);
+  });
+  // 設定を保存
+  if(project.settings){
+    project.settings.serifFontSize=fontSize;
+    project.settings.serifWrapChars=wrapChars;
+  }
+}
+
+function setTheme(theme){
+  const root=document.documentElement;
+  if(theme==='default') root.removeAttribute('data-theme');
+  else root.setAttribute('data-theme',theme);
+  // 設定を保存
+  project.settings.theme=theme;
+  // ラジオボタンを同期
+  document.querySelectorAll('input[name="theme"]').forEach(r=>{ r.checked=(r.value===theme); });
+}
+
+function init(){
+  try{
+    const bk=sessionStorage.getItem('scenario_backup');
+    if(bk){
+      const d=JSON.parse(bk);
+      const loaded=d.project||d||{characters:[],scenes:[],settings:{}};
+      // 壊れたデータチェック：scenesが配列でなければ破棄
+      if(loaded&&Array.isArray(loaded.scenes)&&loaded.scenes.length>0){
+        project=loaded;
+        if(!project.characters) project.characters=[];
+        if(!project.settings) project.settings={};
+        currentSceneId=project.scenes[0].id;
+      } else {
+        // 壊れているのでクリア
+        sessionStorage.removeItem('scenario_backup');
+      }
+    }
+  }catch(e){
+    console.warn('backup load failed:',e);
+    sessionStorage.removeItem('scenario_backup');
+  }
+  // 必ずscenesとcharactersが存在することを保証
+  if(!project.scenes) project.scenes=[];
+  if(!project.characters) project.characters=[];
+  if(!project.settings) project.settings={};
+  updateUndoButtons();
+  initOutputFields();
+  renderCategoryManager();
+  // テーマ復元
+  if(project.settings&&project.settings.theme){
+    setTheme(project.settings.theme);
+  }
+  // セリフ表示設定復元
+  if(project.settings&&project.settings.serifFontSize){
+    const fs=document.getElementById('set-font-size');
+    const wc=document.getElementById('set-wrap-chars');
+    if(fs) fs.value=project.settings.serifFontSize;
+    if(wc) wc.value=project.settings.serifWrapChars||15;
+    applySerifSettings();
+  }
+  // キャラが空なら常にデフォルトキャラを追加
+  if(!project.characters||!project.characters.length){
+    project.characters=[
+      {id:uid(),name:'主人公',color:'#607D8B',expressions:['通常','笑い','怒り','泣き','ジト目','驚き','困り']},
+      {id:uid(),name:'ヒロインA',color:'#E91E63',expressions:['通常','笑い','怒り','泣き','ジト目','驚き','困り']},
+      {id:uid(),name:'ヒロインB',color:'#F1C40F',expressions:['通常','笑い','怒り','泣き','ジト目','驚き','困り']},
+      {id:uid(),name:'男性',color:'#795548',expressions:['通常','笑い','怒り','泣き','ジト目','驚き','困り']},
+      {id:uid(),name:'女性',color:'#1ABC9C',expressions:['通常','笑い','怒り','泣き','ジト目','驚き','困り']},
+    ];
+  }
+  // シーンが空なら初期シーンを追加
+  if(!project.scenes||!project.scenes.length){
+    sceneCounter=1;
+    const initScene={
+      id:uid(), title:'新しいシーン001', nextSceneId:null,
+      lines:[
+        {id:uid(),type:'stage',background:'',bgm:'',se:''},
+        {id:uid(),type:'dialogue',characterId:'',expression:'',text:'',direction:'',isThought:false}
+      ],
+      choices:[]
+    };
+    project.scenes.push(initScene);
+    currentSceneId=initScene.id;
+  }
+  // シーンがあるのにcurrentSceneIdがなければ先頭を選択
+  if(project.scenes.length && !currentSceneId){
+    currentSceneId=project.scenes[0].id;
+  }
+  renderAll();
+  // 初期状態：右パネル（出力窓）をOFFに
+  const rp=document.getElementById('right-panel');
+  if(!rp.classList.contains('hidden')){
+    rp.classList.add('hidden');
+    document.getElementById('btn-right-tog').className='tb-btn tog-off';
+    document.getElementById('lbl-right').textContent='出力窓 OFF';
+  }
+}
+init();
+</script>
+</body>
+</html>
